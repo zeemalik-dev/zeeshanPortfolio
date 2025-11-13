@@ -206,6 +206,7 @@ header .navbar ul li a:hover {
   flex: 1 1 40rem;
   padding-top: 1rem;
   z-index: 1;
+  gap: 6px;
 }
 .home .image {
   flex: 1 1 40rem;
@@ -222,17 +223,17 @@ header .navbar ul li a:hover {
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 }
 .home .content h2 {
-  font-size: 5rem;
+  font-size: 4.5rem;
   font-weight: 800;
   color: #003b57;
 }
 .home .content h2 span {
-  font-size: 5rem;
+  font-size: 4.5rem;
   font-weight: 800;
   color: #ff7300;
 }
 .home .content p {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   color: #000;
   font-weight: 600;
   padding: 1rem 0;
@@ -324,15 +325,43 @@ header .navbar ul li a:hover {
 /* social icons end */
 
 /* hero media queries starts*/
+@media (max-width: 1004px) {
+  .home{
+    padding-top: 10rem;
+  }
+  .home .content h2 {
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: #003b57;
+}
+.home .content h2 span {
+  font-size: 3.5rem;
+  font-weight: 600;
+}
+.home .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.socials {
+margin-top: 2px;
+}
+.home .btn {
+  position: relative;
+  margin: 0;
+}
+.home .image img {
+  width: 100%;
+  margin-left: 0;
+}
+}
 @media (max-width: 450px) {
   .home .btn {
-    margin: 4rem 0;
+    margin: 0rem 0;
   }
   .socials {
-    margin-top: 12rem;
-  }
-  .home .image img {
-    margin-top: -12rem;
+    margin-top: 0;
   }
   .home .content p {
     font-size: 2.2rem;
@@ -872,7 +901,7 @@ object-fit: contain;
   right: 30px;
   border: medium solid #558cf9;
   border-width: 10px 0 10px 10px;
-  border-color: transparent transparent transparent #f68c09;
+  border-color: transparent transparent transparent #558cf9;
 }
 /* arrows pointing left  */
 .experience .right::before {
@@ -966,9 +995,9 @@ object-fit: contain;
   }
   .experience .container::before {
     left: 61px;
-    border: medium solid #f68c09;
+    border: medium solid #558cf9;
     border-width: 10px 10px 10px 0;
-    border-color: transparent #f68c09 transparent transparent;
+    border-color: transparent #558cf9 transparent transparent;
   }
   .experience .left::after {
     left: 15px;

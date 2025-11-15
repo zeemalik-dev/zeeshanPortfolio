@@ -37,6 +37,14 @@ $(document).ready(function () {
         }, 500, 'linear')
     });
 
+$("#profileImg").hover(
+  function () {
+    $(this).attr("src", "./assets/images/profileImageOrg.png");
+  },
+  function () {
+    $(this).attr("src", "./assets/images/profileImage.png");
+  }
+);
 
 });
 

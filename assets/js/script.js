@@ -37,14 +37,28 @@ $(document).ready(function () {
         }, 500, 'linear')
     });
 
-$("#profileImg").hover(
-  function () {
-    $(this).attr("src", "./assets/images/profileImageOrg.png");
-  },
-  function () {
-    $(this).attr("src", "./assets/images/profileImage.png");
-  }
-);
+    $("#profileImg").hover(
+        function () {
+            $(this).attr("src", "./assets/images/profileImageOrg.png");
+        },
+        function () {
+            $(this).attr("src", "./assets/images/profileImage.png");
+        }
+    );
+
+    // Project Tabs Logic
+    $('.tab-btn').click(function () {
+        // Remove active class from all buttons and content
+        $('.tab-btn').removeClass('active');
+        $('.tab-content').removeClass('active');
+
+        // Add active class to clicked button
+        $(this).addClass('active');
+
+        // Show corresponding content
+        const target = $(this).data('target');
+        $('#' + target).addClass('active');
+    });
 
 });
 
@@ -79,7 +93,7 @@ var typed = new Typed(".typing-text", {
 
 // <!-- tilt js effect starts -->
 VanillaTilt.init(document.querySelectorAll(".tilt"), {
-    max: 15,
+    max: 3,
 });
 // <!-- tilt js effect ends -->
 

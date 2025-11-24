@@ -1786,3 +1786,116 @@ form .button-area {
 }
 
 /* projects section ends */
+
+/* project stats section starts */
+.project-stats {
+  background: linear-gradient(45deg, #01004a, #008080);
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  height: fit-content;
+  overflow: hidden;
+}
+
+.project-stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../images/map-pattern.png');
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stat-item {
+  flex: 1 1 30rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.project-stats .heading {
+  font-size: 4rem;
+  color: #fff;
+  margin: 1rem 0;
+}
+
+.project-stats .heading span {
+  color: #00d9ff;
+  font-weight: 800;
+  font-size: 5rem;
+}
+
+.project-stats p {
+  font-size: 1.8rem;
+  color: #ccc;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.floating-icon {
+  font-size: 4rem;
+  color: #00d9ff;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-container {
+    gap: 2rem;
+  }
+
+  .project-stats .heading {
+    font-size: 3rem;
+  }
+
+  .project-stats .heading span {
+    font-size: 4rem;
+  }
+
+  .floating-icon {
+    font-size: 3.5rem;
+  }
+}
+
+/* project stats section ends */

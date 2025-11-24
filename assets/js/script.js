@@ -174,3 +174,43 @@ srtop.reveal('.experience .timeline .container', { interval: 400 });
 /* SCROLL CONTACT */
 srtop.reveal('.contact .container', { delay: 400 });
 srtop.reveal('.contact .container .form-group', { delay: 400 });
+
+/* PROJECT COUNTER ANIMATION */
+const counters = document.querySelectorAll('.counter');
+const speed = 200; // The lower the slower
+
+const animateCounters = () => {
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const inc = target / speed;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + inc);
+                setTimeout(updateCount, 30); // Adjust speed here
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCount();
+    });
+};
+
+// Trigger animation when stats section is in view
+const statsSection = document.querySelector('.project-stats');
+let animated = false;
+
+window.addEventListener('scroll', () => {
+    if (statsSection) {
+        const sectionTop = statsSection.offsetTop;
+        const sectionHeight = statsSection.clientHeight;
+        const scrollY = window.scrollY;
+        const windowHeight = window.innerHeight;
+
+        if (scrollY > (sectionTop - windowHeight + sectionHeight / 2) && !animated) {
+            animateCounters();
+            animated = true;
+        }
+    }
+});

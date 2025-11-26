@@ -214,3 +214,47 @@ window.addEventListener('scroll', () => {
         }
     }
 });
+
+/* Carousel Logic */
+document.querySelectorAll('.carousel-container').forEach(container => {
+    const track = container.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    const nextButton = container.querySelector('.next-btn');
+    const prevButton = container.querySelector('.prev-btn');
+    let currentIndex = 0;
+
+    const updateCarousel = () => {
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        track.style.transform = 'translateX(-' + (currentIndex * slideWidth) + 'px)';
+    };
+
+    nextButton.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+    });
+
+    prevButton.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateCarousel();
+    });
+
+    // Optional: Auto-play
+    let autoPlayInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+    }, 3000);
+
+    container.addEventListener('mouseenter', () => {
+        clearInterval(autoPlayInterval);
+    });
+
+    container.addEventListener('mouseleave', () => {
+        autoPlayInterval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        }, 3000);
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', updateCarousel);
+});

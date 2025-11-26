@@ -863,12 +863,11 @@ header .navbar ul li a:hover {
 .work .box-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 3rem;
   margin: 2rem;
 }
 
 .work .box-container .box {
-  flex: 1 1 30rem;
   border-radius: 0.5rem;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
   position: relative;
@@ -1071,11 +1070,53 @@ header .navbar ul li a:hover {
   left: -16px;
 }
 
-.experience .content {
-  background-color: #558cf9;
+.experience .container .content {
+  padding: 20px 10px;
+  background-color: #0e0e30;
   position: relative;
   border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   color: #e7efff;
+}
+
+.experience .container.left .content {
+  flex-direction: row;
+}
+
+.experience .container.right .content {
+  flex-direction: row-reverse;
+}
+
+.experience .content .logo {
+  width: 100px;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 2px solid #00d9ff;
+}
+
+.experience .content .logo.initials {
+  width: 100px !important;
+  flex: unset;
+  background: #00d9ff;
+  color: #010124;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.experience .container .content .tag h2 {
+  font-size: 1.5rem;
+  color: #00d9ff;
+}
+
+.experience .content div {
+  flex: 1;
 }
 
 .experience .content .tag {
@@ -1625,11 +1666,12 @@ form .button-area {
 }
 
 .work .box-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
   padding: 0 2rem;
-  max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -1899,3 +1941,106 @@ form .button-area {
 }
 
 /* project stats section ends */
+
+/* Mobile Frame and Carousel Styles */
+.mobile-frame {
+  /* width: 100%; */
+  min-width: 330px;
+  max-width: 330px;
+  height: 600px;
+  background: #000;
+  border-radius: 30px;
+  padding: 10px;
+  margin: 0 auto 2rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  border: 2px solid #333;
+  position: relative;
+}
+
+.carousel-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  position: relative;
+  background: #fff;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-track img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  font-size: 1.5rem;
+  padding: 1rem;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.prev-btn {
+  left: 10px;
+}
+
+.next-btn {
+  right: 10px;
+}
+
+/* Adjust box styles for mobile layout */
+.work .box-container .box {
+  height: auto;
+  padding-bottom: 2rem;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  overflow: hidden;
+}
+
+.work .box-container .box:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.work .box .content {
+  position: absolute;
+  top: 0;
+  background: transparent;
+  height: auto;
+  padding: 1rem 0;
+  display: none;
+}
+
+.work .box:hover .content {
+  top: 0;
+  display: none;
+}
+
+.work .box .image-wrapper {
+  display: none;
+}

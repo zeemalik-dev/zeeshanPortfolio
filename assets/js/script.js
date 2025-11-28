@@ -37,14 +37,14 @@ $(document).ready(function () {
         }, 500, 'linear')
     });
 
-    $("#profileImg").hover(
-        function () {
-            $(this).attr("src", "./assets/images/profileImageOrg.png");
-        },
-        function () {
-            $(this).attr("src", "./assets/images/profileImage.png");
-        }
-    );
+    // $("#profileImg").hover(
+    //     function () {
+    //         $(this).attr("src", "./assets/images/profileImageOrg.png");
+    //     },
+    //     function () {
+    //         $(this).attr("src", "./assets/images/profileImage.png");
+    //     }
+    // );
 
     // Project Tabs Logic
     $('.tab-btn').click(function () {
@@ -93,7 +93,10 @@ var typed = new Typed(".typing-text", {
 
 // <!-- tilt js effect starts -->
 VanillaTilt.init(document.querySelectorAll(".tilt"), {
-    max: 3,
+    max: 8,
+    speed: 400,
+    glare: true,
+    "max-glare": 1,
 });
 // <!-- tilt js effect ends -->
 

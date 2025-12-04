@@ -10,9 +10,6 @@ const Skills = () => {
       id="skills"
       className="w-full min-h-[70vh] relative bg-gradient-to-br from-emerald-600 to-primary flex items-center justify-center py-20 overflow-hidden"
     >
-      {/* Optional: subtle texture overlay */}
-      <div className="absolute inset-0 bg-[url('/assets/grid-pattern.svg')] opacity-10 pointer-events-none"></div>
-
       <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl relative z-10">
         {/* HEADING */}
         <Reveal options={{ origin: 'top', distance: '40px' }}>

@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { Headset, User, Mail, Phone, MessageSquare, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import Reveal from './Reveal';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -13,7 +15,9 @@ const Contact = () => {
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -24,98 +28,161 @@ const Contact = () => {
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
       if (response.ok) {
         setStatus('success');
         setFormData({ name: '', email: '', phone: '', message: '' });
+        // Reset success message after 5 seconds
+        setTimeout(() => setStatus('idle'), 5000);
       } else {
         setStatus('error');
       }
-    } catch (error) {
+    } catch {
       setStatus('error');
     }
   };
 
   return (
-    <section className="bg-[#e5ecfb] min-h-[60vh] px-[2rem] py-[4rem] max-md:min-h-[70vh] contact" id="contact">
-      <h2 className="text-center text-[3.5rem] font-extrabold text-[rgb(0,41,55)] mb-[4rem] heading">
-        <i className="fas fa-headset"></i> Get in <span className="text-[#034d93]">Touch</span>
-      </h2>
+    <section id="contact" className="py-20 lg:py-28 bg-background relative overflow-hidden">
+      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl">
 
-      <div className="max-w-[1050px] w-full bg-white rounded-[1.5rem] m-[2rem_auto] shadow-[0_5px_10px_rgba(0,0,0,0.15)] max-md:m-[3rem_0_2rem_0] container">
-        <div className="flex items-center justify-between p-[2.5rem_2rem] max-md:p-[18px_12px] content">
-          <div className="max-w-[60%] ml-[4rem] max-md:hidden image-box">
-            <Image
-              draggable="false"
-              src="/assets/images/contact1.png"
-              alt="Contact"
-              width={400}
-              height={400}
-              className="w-full h-[40rem] object-contain"
-            />
+        {/* HEADING */}
+        <Reveal options={{ origin: 'top', distance: '40px' }}>
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
+              <Headset className="w-8 h-8 md:w-12 md:h-12 text-primary" />
+              Get In <span className="text-primary">Touch</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Have a project in mind or want to discuss mobile app development? I'm just a message away!
+            </p>
           </div>
-          <form id="contact-form" onSubmit={handleSubmit} className="w-[45%] mr-[3.5rem] max-md:w-full max-md:mr-0">
-            <div className="flex flex-col justify-center form-group">
-              <div className="h-[50px] flex relative m-[1rem] w-full field">
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full h-full outline-none px-[16px] pl-[48px] text-[16px] font-poppins rounded-[5px] border border-[rgb(51,51,51)] bg-[#e5ecfb] focus:pl-[47px] focus:border-[2px] focus:border-[rgb(115,3,167)] peer"
-                />
-                <i className="fas fa-user absolute top-1/2 left-[18px] text-[rgb(51,51,51)] text-[17px] pointer-events-none -translate-y-1/2 transition-colors peer-focus:text-[rgb(115,3,167)]"></i>
-              </div>
-              <div className="h-[50px] flex relative m-[1rem] w-full field">
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full h-full outline-none px-[16px] pl-[48px] text-[16px] font-poppins rounded-[5px] border border-[rgb(51,51,51)] bg-[#e5ecfb] focus:pl-[47px] focus:border-[2px] focus:border-[rgb(115,3,167)] peer"
-                />
-                <i className="fas fa-envelope absolute top-1/2 left-[18px] text-[rgb(51,51,51)] text-[17px] pointer-events-none -translate-y-1/2 transition-colors peer-focus:text-[rgb(115,3,167)]"></i>
-              </div>
-              <div className="h-[50px] flex relative m-[1rem] w-full field">
-                <input
-                  type="text"
-                  name="phone"
-                  placeholder="Phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full h-full outline-none px-[16px] pl-[48px] text-[16px] font-poppins rounded-[5px] border border-[rgb(51,51,51)] bg-[#e5ecfb] focus:pl-[47px] focus:border-[2px] focus:border-[rgb(115,3,167)] peer"
-                />
-                <i className="fas fa-phone-alt absolute top-1/2 left-[18px] text-[rgb(51,51,51)] text-[17px] pointer-events-none -translate-y-1/2 transition-colors peer-focus:text-[rgb(115,3,167)]"></i>
-              </div>
-              <div className="relative m-[1rem] w-full message">
-                <textarea
-                  placeholder="Message"
-                  name="message"
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full min-h-[130px] max-h-[230px] outline-none py-[12px] pr-[20px] pl-[48px] text-[16px] font-poppins rounded-[5px] border border-[rgb(51,51,51)] bg-[#e5ecfb] focus:pl-[47px] focus:border-[2px] focus:border-[rgb(115,3,167)] peer resize-none"
-                ></textarea>
-                <i className="fas fa-comment-dots absolute top-[25px] left-[15px] text-[rgb(51,51,51)] text-[20px] pointer-events-none transition-colors peer-focus:text-[rgb(115,3,167)]"></i>
-              </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+          {/* LEFT: IMAGE ILLUSTRATION */}
+          <Reveal options={{ origin: 'left', duration: 1000 }} className="flex justify-center">
+            <div className="relative w-full max-w-[500px] aspect-square">
+              {/* Blob Background */}
+              <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+
+              <Image
+                draggable="false"
+                src="/assets/images/contact1.png"
+                alt="Contact Illustration"
+                fill
+                className="object-contain relative z-10 drop-shadow-2xl animate-float" // Add a custom float animation in CSS if desired
+              />
             </div>
-            <div className="flex justify-end button-area">
-              <Button type="submit" variant="portfolio" disabled={status === 'loading'} className="text-white text-[1.8rem] cursor-pointer rounded-[5px] px-[25px] py-[13px] bg-[#2506ad] shadow-[0px_5px_10px_rgba(48,68,247,0.6)] font-nunito hover:bg-[#421cecf5] h-auto">
-                {status === 'loading' ? 'Sending...' : 'Submit'} <i className="fa fa-paper-plane ml-2"></i>
-              </Button>
+          </Reveal>
+
+          {/* RIGHT: CONTACT FORM */}
+          <Reveal options={{ origin: 'right', delay: 200 }}>
+            <div className="bg-secondary/20 p-8 sm:p-10 rounded-3xl border border-primary/10 shadow-lg shadow-primary/5">
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+
+                {/* NAME INPUT */}
+                <div className="relative">
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                    <User size={20} />
+                  </div>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-4 bg-background border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* EMAIL INPUT */}
+                <div className="relative">
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                    <Mail size={20} />
+                  </div>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-4 bg-background border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* PHONE INPUT */}
+                <div className="relative">
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                    <Phone size={20} />
+                  </div>
+                  <input
+                    type="text"
+                    name="phone"
+                    placeholder="Phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-4 bg-background border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-muted-foreground/50"
+                  />
+                </div>
+
+                {/* MESSAGE INPUT */}
+                <div className="relative">
+                  <div className="absolute left-4 top-4 text-muted-foreground">
+                    <MessageSquare size={20} />
+                  </div>
+                  <textarea
+                    name="message"
+                    placeholder="Message"
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="w-full pl-12 pr-4 py-4 bg-background border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-muted-foreground/50 resize-none"
+                  ></textarea>
+                </div>
+
+                {/* SUBMIT BUTTON */}
+                <div>
+                  <Button
+                    type="submit"
+                    disabled={status === 'loading'}
+                    className="w-full py-6 text-lg font-bold rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all"
+                  >
+                    {status === 'loading' ? (
+                      <span className="flex items-center gap-2">Sending...</span>
+                    ) : (
+                      <span className="flex items-center gap-2">Submit <Send size={18} /></span>
+                    )}
+                  </Button>
+                </div>
+
+                {/* STATUS MESSAGES */}
+                {status === 'success' && (
+                  <div className="flex items-center gap-2 text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 p-4 rounded-lg animate-in fade-in slide-in-from-bottom-2">
+                    <CheckCircle2 size={20} />
+                    <p className="font-medium">Message sent successfully!</p>
+                  </div>
+                )}
+
+                {status === 'error' && (
+                  <div className="flex items-center gap-2 text-red-600 bg-red-50 dark:bg-red-900/20 p-4 rounded-lg animate-in fade-in slide-in-from-bottom-2">
+                    <AlertCircle size={20} />
+                    <p className="font-medium">Failed to send. Please try again.</p>
+                  </div>
+                )}
+
+              </form>
             </div>
-            {status === 'success' && <p className="text-green-500 mt-2 text-center text-[1.4rem]">Message sent successfully!</p>}
-            {status === 'error' && <p className="text-red-500 mt-2 text-center text-[1.4rem]">Failed to send message. Please try again.</p>}
-          </form>
+          </Reveal>
+
         </div>
       </div>
     </section>

@@ -1,0 +1,5 @@
+onlyBuiltDependencies:
+  - '@tsparticles/engine'
+  - scrollreveal
+  - sharp
+  - unrs-resolver

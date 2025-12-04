@@ -1,0 +1,58 @@
+export const experienceData = [
+  {
+    company: 'Kwork',
+    role: 'Full Stack Engineer | Mobile Apps',
+    period: '2025 - Present',
+    logo: '/assets/images/companies/kwork.png',
+    position: 'right',
+  },
+  {
+    company: 'Sovanza',
+    role: 'FlutterFlow Developer',
+    period: 'Feb 2025 - Present',
+    logo: '/assets/images/companies/sovanza.png',
+    position: 'left',
+  },
+  {
+    company: 'WEB VISTA COMPANY',
+    role: 'Flutter Developer | Team Tech Lead',
+    period: 'Sep 2024 - Present',
+    logo: '/assets/images/companies/webvista.png',
+    position: 'right',
+  },
+  {
+    company: "DEVSINN'S TECHNOLOGIES",
+    role: 'FlutterFlow Developer',
+    period: 'Sep 2024 - Feb 2025',
+    logo: '/assets/images/companies/devsinn.png',
+    position: 'left',
+  },
+  {
+    company: 'FILES TECHNOLOGY & FILES STUDIO PVT LTD',
+    role: 'iOS Developer',
+    period: 'Mar 2024 - Jul 2024',
+    logo: '/assets/images/companies/filesStudio.png',
+    position: 'right',
+  },
+  {
+    company: "DEVSINN'S TECHNOLOGIES",
+    role: 'Flutter Developer / Mobile App Developer',
+    period: 'Dec 2022 - Aug 2024',
+    logo: '/assets/images/companies/devsinn.png',
+    position: 'left',
+  },
+  {
+    company: 'Upwork',
+    role: 'Flutter & FlutterFlow Developer',
+    period: '2022 - Present',
+    logo: '/assets/images/companies/upwork.png',
+    position: 'right',
+  },
+  {
+    company: 'Fiverr',
+    role: 'Data Entry Specialist | Flutter Developer',
+    period: '2021 - Present',
+    logo: '/assets/images/companies/fiverr.png',
+    position: 'left',
+  },
+];

@@ -1,20 +1,69 @@
-import React from 'react';
+'use client';
+
+import { Laptop } from 'lucide-react';
 import { skillsData } from '@/data/skills';
+import Reveal from './Reveal';
 
 const Skills = () => {
   return (
-    <section className="min-h-[70vh] bg-gradient-to-br from-[#003973] to-[#00b09b] px-[2rem] py-[4rem] flex flex-col items-center justify-center max-sm:p-[3rem_1rem] skills" id="skills">
-      <h2 className="text-white text-center text-[2.5rem] mb-[2rem] max-md:text-[2rem] font-extrabold heading">
-        <i className="fas fa-laptop-code"></i> Skills & <span className="text-[#00ffcc]">Abilities</span>
-      </h2>
+    <section
+      id="skills"
+      className="w-full min-h-[70vh] relative bg-gradient-to-br from-emerald-600 to-primary flex items-center justify-center py-20 overflow-hidden"
+    >
+      {/* Optional: subtle texture overlay */}
+      <div className="absolute inset-0 bg-[url('/assets/grid-pattern.svg')] opacity-10 pointer-events-none"></div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-[1.5rem] w-full max-w-[1100px] mt-[2rem] max-lg:grid-cols-[repeat(auto-fit,minmax(180px,1fr))] max-md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] max-sm:grid-cols-2 max-sm:gap-[1rem] containers">
-        {skillsData.map((skill, index) => (
-          <div className="group bg-[rgba(255,255,255,0.08)] text-white rounded-[1rem] p-[1.2rem_1.5rem] flex items-center justify-start gap-[1rem] transition-all duration-200 ease-out shadow-[0_4px_10px_rgba(0,0,0,0.25)] border border-[rgba(0,255,204,0.2)] hover:-translate-y-[5px] hover:bg-[rgba(0,255,204,0.1)] hover:shadow-[0_6px_15px_rgba(0,255,204,0.3)] max-sm:p-[0.8rem_1rem] max-sm:gap-[0.6rem] container" key={index}>
-            <i className={`${skill.icon} text-[1.8rem] text-[#00ffcc] transition-colors duration-300 group-hover:text-[#4de1ff] max-sm:text-[1.4rem]`}></i>
-            <span className="text-[1.1rem] font-medium font-poppins tracking-[0.5px] max-sm:text-[0.9rem]">{skill.name}</span>
+      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl relative z-10">
+        {/* HEADING */}
+        <Reveal options={{ origin: 'top', distance: '40px' }}>
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-white inline-flex items-center gap-3 justify-center drop-shadow-md">
+              <Laptop className="w-8 h-8 md:w-10 md:h-10 text-emerald-300" />
+              Skills & <span className="text-emerald-300">Abilities</span>
+            </h2>
+            <p className="text-white/80 max-w-2xl mx-auto text-lg font-medium">
+              A showcase of the technologies and tools I use to build seamless digital experiences.
+            </p>
           </div>
-        ))}
+        </Reveal>
+
+        {/* SKILLS CONTAINER */}
+        {/* Changed from 'grid' to 'flex flex-wrap' to allow variable widths */}
+        <div className="flex flex-wrap justify-center gap-4">
+          {skillsData.map((skill, index) => (
+            <Reveal
+              width='fit-content'
+              key={index}
+              options={{ interval: 30, origin: 'bottom', distance: '20px' }}
+            >
+              <div
+                className="
+                  group relative flex items-center gap-3 
+                  /* Dynamic padding: wider on sides */
+                  px-5 py-3.5
+                  rounded-full 
+                  /* Glassmorphism */
+                  bg-white/10 backdrop-blur-md border border-white/20
+                  shadow-lg shadow-black/5
+                  cursor-default
+                  transition-all duration-300 ease-out
+                  hover:bg-white/20 hover:scale-105 hover:-translate-y-1 hover:shadow-xl hover:border-emerald-300/50
+                "
+              >
+                {/* ICON */}
+                <div className="shrink-0 text-white/90 group-hover:text-emerald-300 transition-colors duration-300 drop-shadow-sm">
+                  <skill.icon className="text-xl" />
+                </div>
+
+                {/* SKILL NAME */}
+                {/* whitespace-nowrap prevents text from breaking into two lines */}
+                <span className="text-sm font-semibold text-white whitespace-nowrap group-hover:text-emerald-100 transition-colors">
+                  {skill.name}
+                </span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

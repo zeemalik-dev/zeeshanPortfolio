@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Poppins, Nunito } from 'next/font/google';
 import './globals.css';
-import './custom.css';
+import ParticlesBg from '@/components/ParticlesBg';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
@@ -39,6 +39,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <ParticlesBg />
         <FloatingButtons />
       </body>
     </html>

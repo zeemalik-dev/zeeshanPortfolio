@@ -65,7 +65,7 @@
   /* Foreground: Deep Navy (High Contrast) */
   --foreground: oklch(0.13 0.05 255);
 
-  --card: oklch(1 0 0);
+  --card: oklch(100% 0.00011 271.152);
   --card-foreground: oklch(0.13 0.05 255);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.13 0.05 255);
@@ -73,7 +73,7 @@
   /* Primary: BRIGHTER SLATE BLUE */
   /* Was: oklch(0.444 0.057 257.7) -> Too dull */
   /* Now: oklch(0.55 0.15 255) -> Brighter & More Vibrant */
-  --primary: oklch(0.55 0.15 255);
+  --primary: oklch(42.357% 0.22576 270.279);
   --primary-foreground: oklch(0.985 0 0);
 
   /* Secondary: Light Cool Blue/Gray */
@@ -133,7 +133,7 @@
   --popover-foreground: oklch(0.98 0.01 255);
 
   /* Primary: Keeps the bright blue pop */
-  --primary: oklch(0.60 0.15 255);
+  --primary: oklch(42.357% 0.22576 270.279);
   --primary-foreground: oklch(0.98 0 0);
 
   /* Secondary: Dark Blue-Grey */

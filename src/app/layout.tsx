@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Poppins, Nunito } from 'next/font/google';
 import './globals.css';
+import './custom.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ScrollTop from '@/components/ScrollTop';
+import FloatingButtons from '@/components/FloatingButtons';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -38,7 +39,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
-        <ScrollTop />
+        <FloatingButtons />
       </body>
     </html>
   );

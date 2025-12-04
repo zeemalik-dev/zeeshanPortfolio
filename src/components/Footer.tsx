@@ -1,79 +1,107 @@
-import Link from 'next/link';
-import { socialLinks } from '@/data/socials';
+'use client';
+
+import { Mail, MapPin, Phone, ChevronRight, Heart } from 'lucide-react';
+import Socials from './Socials';
 
 const Footer = () => {
   return (
-    <section className="min-h-auto pt-0 bg-[#002147] px-[2rem] py-[2rem] footer">
-      <div className="flex justify-center flex-wrap box-container">
-        <div className="flex-[1_1_25rem] m-[2.5rem] max-sm:m-[1.5rem] box">
-          <h3 className="text-[2.5rem] text-white pb-[1rem] font-normal">MD Zeeshan's Portfolio</h3>
-          <p className="text-[1.5rem] text-[#ccc] py-[0.7rem] normal-case max-sm:p-[0.7rem]">
-            Thanks for stopping by my personal portfolio! Stay connected on socials. <br /> <br /> Keep Growing 🚀. Connect
-            with me on LinkedIn
-          </p>
-        </div>
+    <footer className="bg-muted/30 border-t border-border mt-20 pt-16 pb-8">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
 
-        <div className="flex-[1_1_25rem] m-[2.5rem] max-sm:m-[1.5rem] box">
-          <h3 className="text-[2.5rem] text-white pb-[1rem] font-normal">quick links</h3>
-          <a href="#home" className="text-[1.5rem] text-[#eee] py-[0.3rem] block hover:text-[#ffae00]">
-            <i className="fas fa-chevron-circle-right pr-[1rem] text-[#ffae00]"></i> home
-          </a>
-          <a href="#about" className="text-[1.5rem] text-[#eee] py-[0.3rem] block hover:text-[#ffae00]">
-            <i className="fas fa-chevron-circle-right pr-[1rem] text-[#ffae00]"></i> about
-          </a>
-          <a href="#skills" className="text-[1.5rem] text-[#eee] py-[0.3rem] block hover:text-[#ffae00]">
-            <i className="fas fa-chevron-circle-right pr-[1rem] text-[#ffae00]"></i> skills
-          </a>
-          <a href="#education" className="text-[1.5rem] text-[#eee] py-[0.3rem] block hover:text-[#ffae00]">
-            <i className="fas fa-chevron-circle-right pr-[1rem] text-[#ffae00]"></i> education
-          </a>
-          <a href="#experience" className="text-[1.5rem] text-[#eee] py-[0.3rem] block hover:text-[#ffae00]">
-            <i className="fas fa-chevron-circle-right pr-[1rem] text-[#ffae00]"></i> experience
-          </a>
-        </div>
+        {/* TOP SECTION: Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
 
-        <div className="flex-[1_1_25rem] m-[2.5rem] max-sm:m-[1.5rem] box">
-          <h3 className="text-[2.5rem] text-white pb-[1rem] font-normal">contact info</h3>
-          <p className="text-[1.5rem] text-[#ccc] py-[0.7rem] normal-case max-sm:p-[0.7rem]">
-            {' '}
-            <i className="fas fa-phone pr-[1rem] text-[#ffae00]"></i>{' '}
-            <a className="text-[1.5rem] text-[#eee] py-[0.3rem] inline hover:text-[#ffae00] boxA" href="tel:+923097325208">
-              +92 309 732 5208
-            </a>{' '}
-          </p>
-          <p className="text-[1.5rem] text-[#ccc] py-[0.7rem] normal-case max-sm:p-[0.7rem]">
-            {' '}
-            <i className="fas fa-envelope pr-[1rem] text-[#ffae00]"></i>{' '}
-            <a className="text-[1.5rem] text-[#eee] py-[0.3rem] inline hover:text-[#ffae00] boxA" href="mailto:zeemalik0110@gmail.com" style={{ textTransform: 'none' }}>
-              zeemalik0110@gmail.com
-            </a>{' '}
-          </p>
-          <p className="text-[1.5rem] text-[#ccc] py-[0.7rem] normal-case max-sm:p-[0.7rem]">
-            {' '}
-            <i className="fas fa-map-marked-alt pr-[1rem] text-[#ffae00]"></i> Lahore, Pakistan
-          </p>
-          <div className="flex flex-wrap py-[1rem] share">
-            {socialLinks.map((link, index) => (
+          {/* COLUMN 1: Brand & Intro */}
+          <div className="space-y-4">
+            <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+              MD Zeeshan's Portfolio
+            </h3>
+            <p className="text-muted-foreground leading-relaxed max-w-sm">
+              Thanks for stopping by! I'm dedicated to building seamless web experiences.
+              Let's build something amazing together.
+            </p>
+            <div className="pt-2 font-medium text-foreground">
+              Keep Growing 🚀
+            </div>
+          </div>
+
+          {/* COLUMN 2: Quick Links */}
+          <div>
+            <h3 className="text-lg font-semibold text-foreground mb-6">Quick Links</h3>
+            <ul className="space-y-3">
+              {['home', 'about', 'skills', 'education', 'experience'].map((link) => (
+                <li key={link}>
+                  <a
+                    href={`#${link}`}
+                    className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
+                  >
+                    <ChevronRight size={16} className="text-primary/50 group-hover:translate-x-1 transition-transform" />
+                    <span className="capitalize">{link}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* COLUMN 3: Contact Info */}
+          <div>
+            <h3 className="text-lg font-semibold text-foreground mb-6">Contact Info</h3>
+            {/* Semantic <address> tag helps SEO understand this is contact data */}
+            <address className="not-italic space-y-4">
               <a
-                key={index}
-                className="h-[4rem] w-[4rem] p-[1rem] text-center rounded-[5rem] text-[1.7rem] mr-[1rem] transition-all bg-[#e6e6e6] text-[#02094b] hover:bg-transparent hover:scale-[0.98] hover:border-[0.1rem] hover:border-[#b4b2b2] hover:text-[#ffae00] max-sm:p-[1.2rem] flex justify-center items-center"
-                aria-label={link.name}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="tel:+923097325208"
+                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors"
               >
-                <link.icon />
+                <div className="p-2 bg-primary/10 rounded-full text-primary">
+                  <Phone size={18} />
+                </div>
+                +92 309 732 5208
               </a>
-            ))}
+
+              <a
+                href="mailto:zeemalik0110@gmail.com"
+                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors"
+              >
+                <div className="p-2 bg-primary/10 rounded-full text-primary">
+                  <Mail size={18} />
+                </div>
+                zeemalik0110@gmail.com
+              </a>
+
+              <div className="flex items-center gap-3 text-muted-foreground">
+                <div className="p-2 bg-primary/10 rounded-full text-primary">
+                  <MapPin size={18} />
+                </div>
+                Lahore, Pakistan
+              </div>
+            </address>
+
+            <div className="mt-6">
+              <Socials />
+            </div>
           </div>
         </div>
-      </div>
 
-      <h1 className="p-[1rem_0_0_0] text-center text-[1.5rem] font-nunito font-semibold text-white border-t-[0.1rem] border-[#fff3] credit">
-        Designed with <i className="fa fa-heart mx-[0.3rem] text-[#e90606] animate-pulse"></i> by{' '}
-        <a href="https://marslanmustafa.com" className="text-[#ffae00]"> Muhammad Arslan</a>
-      </h1>
-    </section>
+        {/* BOTTOM BAR: Copyright & Credits */}
+        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+          <p>© {new Date().getFullYear()} Muhammad Zeeshan Aslam. All rights reserved.</p>
+
+          <p className="flex items-center gap-1.5">
+            Designed with <Heart size={14} className="text-red-500 fill-red-500 animate-pulse" /> by
+            <a
+              href="https://marslanmustafa.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              // SEO BOOST: Title tag gives context to search engines about the destination
+              title="Muhammad Arslan - Full Stack Web Developer & UI/UX Designer"
+              className="font-medium text-foreground hover:text-primary hover:underline underline-offset-4 transition-colors"
+            >
+              Muhammad Arslan
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 };
 

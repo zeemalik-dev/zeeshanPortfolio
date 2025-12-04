@@ -1,5 +1,5 @@
 import { FaLinkedin, FaGithub, FaFacebook, FaInstagram } from 'react-icons/fa';
-import { SiUpwork, SiFiverr } from 'react-icons/si';
+import { SiUpwork, SiFiverr, SiWhatsapp } from 'react-icons/si';
 
 export const socialLinks = [
   {
@@ -37,5 +37,11 @@ export const socialLinks = [
     url: 'https://fiverr.com', // Placeholder as per request
     icon: SiFiverr,
     class: 'fiverr',
+  },
+  {
+    name: "WhatsApp",
+    // Format: https://wa.me/<number> (No +, no spaces, strictly digits)
+    url: "https://wa.me/923097325208",
+    icon: SiWhatsapp,
   },
 ];

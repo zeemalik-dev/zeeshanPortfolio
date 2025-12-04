@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { User, ChevronRight, Mail, MapPin } from 'lucide-react';
+import Reveal from './Reveal';
 
 const About = () => {
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -11,59 +13,111 @@ const About = () => {
     if (tiltNode) {
       import('vanilla-tilt').then((VanillaTilt) => {
         VanillaTilt.default.init(tiltNode, {
-          max: 8,
+          max: 12,
           speed: 400,
           glare: true,
-          'max-glare': 1,
+          'max-glare': 0.3,
+          scale: 1.02,
         });
       });
     }
   }, []);
 
   return (
-    <section className="bg-white min-h-screen px-[9%] py-[2rem] about" id="about">
-      <h2 className="text-[3.5rem] text-[rgb(0,41,55)] font-extrabold text-center">
-        <i className="fas fa-user-alt"></i> About <span className="text-[#034d93]">Me</span>
-      </h2>
+    <section id="about" className="relative flex items-center justify-center overflow-hidden py-24 bg-secondary/20">
+      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
 
-      <div className="flex flex-row gap-[2rem] flex-wrap p-[4rem] max-sm:p-[0.5rem] max-sm:mb-[7rem] row">
-        <div className="text-center flex-[1_1_35rem] max-sm:mt-[2rem] image">
-          <div ref={tiltRef} className="block">
-            <Image
-              draggable="false"
-              className="m-[4rem] w-[30rem] h-auto rounded-[5%] shadow-[0_5px_10px_rgba(0,0,0,0.6)] mix-blend-luminosity transition-all cursor-pointer hover:mix-blend-normal max-sm:w-[80%] max-sm:m-[0_auto]"
-              src="/assets/images/profileImage.jpg"
-              alt="Profile"
-              width={300}
-              height={300}
-            />
-          </div>
-        </div>
-        <div className="flex-[1_1_45rem] p-[3rem] max-sm:p-[1rem] content">
-          <h3 className="text-[rgb(27,27,27)] text-[2.5rem] font-bold">I'm Muhammad Zeeshan Aslam</h3>
-          <div className="text-[1.4rem] text-[#020133] font-semibold mt-[1rem]">Mobile Application Developer</div>
-          <p className="text-[1.5rem] mt-[1.5rem] font-nunito font-semibold normal-case">
-            I am a Mobile Application Developer based in Lahore, Pakistan. I am very passionate about improving my coding
-            skills & developing applications & websites. I build Mobile Apps and Websites using Flutter and MERN Stack.
-            Working for myself to improve my skills. Love to build Full-Stack clones.
-          </p>
+        {/* HEADING */}
+        <Reveal options={{ origin: 'top', distance: '40px' }}>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-16 text-foreground flex items-center justify-center gap-3">
+            <User className="w-8 h-8 md:w-12 md:h-12 text-foreground" />
+            About <span className="text-primary">Me</span>
+          </h2>
+        </Reveal>
 
-          <div className="flex flex-wrap gap-[1.5rem] font-nunito font-semibold max-sm:gap-0 mt-4">
-            <div className="flex flex-col gap-2">
-              <p className="normal-case text-[1.5rem]">
-                <span className="text-accent"> email : </span> zeemalik0110@gmail.com
-              </p>
-              <p className="normal-case text-[1.5rem]">
-                <span className="text-accent"> place : </span> Lahore, Pakistan
-              </p>
+        {/* CONTENT WRAPPER */}
+        <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
+
+          {/* LEFT: IMAGE */}
+          {/* We keep this at 5/12 (approx 41%) so the flex-1 content takes the remaining space */}
+          <Reveal
+            options={{ origin: 'left', duration: 1000 }}
+            className="w-full lg:!w-fit flex justify-center"
+          >
+            <div ref={tiltRef} className="relative cursor-pointer group">
+              <div className="relative w-[280px] sm:w-[320px] lg:w-[380px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 bg-background">
+                <Image
+                  draggable="false"
+                  className="object-cover object-top transition-all duration-500 ease-out filter grayscale group-hover:grayscale-0 group-hover:scale-110"
+                  src="/assets/images/profileImage.jpg"
+                  alt="Muhammad Zeeshan Aslam"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 500px"
+                  priority={false}
+                />
+                <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="mt-[6rem] resumebtn">
-            <a href="#" className="px-[3rem] py-[1.7rem] rounded-[0.5em] transition-all text-white bg-[#004d80] shadow-[0px_5px_10px_#004d8799] font-nunito hover:bg-[#1a047e] inline-flex items-center group btn">
-              <span className="font-semibold text-[1.8rem] tracking-[0.1rem]">Resume</span>
-              <i className="fas fa-chevron-right ml-[0.3rem] text-[1.2rem] transition-all group-hover:translate-x-[5px]"></i>
-            </a>
+          {/* RIGHT: TEXT CONTENT */}
+          {/* CHANGED: Used 'lg:flex-1' to take up all remaining space naturally */}
+          <div className="w-full lg:flex-1 space-y-8 text-center lg:text-left">
+
+            <Reveal options={{ origin: 'right', delay: 200 }}>
+              <div className="space-y-2">
+                <h3 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">
+                  I'm Muhammad Zeeshan Aslam
+                </h3>
+                <div className="text-xl md:text-2xl font-semibold text-primary">
+                  Mobile Application Developer
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal options={{ origin: 'right', delay: 400 }}>
+              <p className="text-lg text-muted-foreground font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                I am a Mobile Application Developer based in Lahore, Pakistan. I am very passionate about improving my coding
+                skills & developing applications & websites. I build Mobile Apps and Websites using <span className="text-foreground font-bold underline decoration-primary underline-offset-4">Flutter</span> and <span className="text-foreground font-bold underline decoration-primary underline-offset-4">MERN Stack</span>.
+                Working for myself to improve my skills. Love to build Full-Stack clones.
+              </p>
+            </Reveal>
+
+            {/* CONTACT DETAILS */}
+            <Reveal options={{ origin: 'bottom', delay: 600 }}>
+              <div className="flex flex-col gap-4 mt-4 items-center lg:items-start">
+                <div className="flex items-center gap-3 text-lg md:text-xl text-muted-foreground group">
+                  <span className="font-bold text-primary flex items-center gap-2 p-2 bg-primary/10 rounded-full group-hover:bg-primary group-hover:text-white transition-colors">
+                    <Mail size={18} />
+                  </span>
+                  <a href="mailto:zeemalik0110@gmail.com" className="hover:text-primary transition-colors">
+                    zeemalik0110@gmail.com
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-3 text-lg md:text-xl text-muted-foreground group">
+                  <span className="font-bold text-primary flex items-center gap-2 p-2 bg-primary/10 rounded-full group-hover:bg-primary group-hover:text-white transition-colors">
+                    <MapPin size={18} />
+                  </span>
+                  <span>Lahore, Pakistan</span>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* RESUME BUTTON */}
+            <Reveal options={{ origin: 'bottom', delay: 800 }}>
+              <div className="mt-8">
+                <a
+                  href="/assets/resume_muhammad_zeeshan_aslam.pdf"
+                  target="_blank"
+                  className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground text-lg font-bold rounded-lg shadow-lg shadow-primary/30 transition-all duration-300 hover:bg-primary/90 hover:-translate-y-1 hover:shadow-primary/50"
+                >
+                  <span>Resume</span>
+                  <ChevronRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+              </div>
+            </Reveal>
+
           </div>
         </div>
       </div>

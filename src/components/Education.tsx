@@ -1,37 +1,87 @@
+'use client';
+
 import Image from 'next/image';
+import { GraduationCap, Calendar } from 'lucide-react';
 import { educationData } from '@/data/education';
+import Reveal from './Reveal';
 
 const Education = () => {
   return (
-    <section className="bg-[#e5ecfb] min-h-[80vh] px-[2rem] py-[4rem] education" id="education">
-      <h1 className="text-center text-[3.5rem] font-extrabold text-[rgb(0,41,55)] mb-[2rem] heading">
-        <i className="fas fa-graduation-cap"></i> My <span className="text-[#034d93]">Education</span>
-      </h1>
+    <section id="education" className="py-20 lg:py-28 bg-background relative overflow-hidden">
+      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
 
-      <p className="text-[1.5rem] text-center font-nunito font-semibold mt-[0.5rem] mb-[2rem] qoute">
-        Education is not the learning of facts, but the training of the mind to think.
-      </p>
-
-      <div className="flex flex-wrap justify-center items-center flex-col gap-[2rem] box-container">
-        {educationData.map((edu, index) => (
-          <div className="flex flex-row w-[80%] rounded-[0.5rem] shadow-[0.2rem_0.5rem_1rem_rgba(0,0,0,0.2)] text-center relative overflow-hidden transition-all duration-300 bg-[#fcfcfc] min-h-[20rem] hover:scale-[1.03] hover:shadow-[1rem_0.5rem_1.2rem_rgba(0,0,0,0.3)] max-sm:flex-col max-sm:w-full box" key={index}>
-            <div className="flex-[1_1_20rem] w-full flex justify-center items-center bg-[#fcfcfc] max-sm:h-[25rem] image">
-              <Image
-                draggable="false"
-                src={edu.image}
-                alt={edu.school}
-                width={300}
-                height={200}
-                className="object-contain w-full h-full"
-              />
-            </div>
-            <div className="relative flex flex-col p-[1rem] flex-wrap flex-[1_1_70rem] max-sm:flex-none justify-center content">
-              <h3 className="text-[2.5rem] text-[#012970] py-[0.5rem] font-semibold text-left ml-[1rem]">{edu.degree}</h3>
-              <p className="text-[1.5rem] ml-[1rem] text-left">{edu.school}</p>
-              <h4 className="text-[2rem] text-[rgb(34,109,0)] text-left m-[1rem] font-nunito font-bold">{edu.period}</h4>
-            </div>
+        {/* HEADING */}
+        <Reveal options={{ origin: 'top', distance: '40px' }}>
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
+              <GraduationCap className="w-8 h-8 md:w-12 md:h-12 text-primary" />
+              My <span className="text-primary">Education</span>
+            </h2>
+            <p className="text-lg text-muted-foreground font-medium italic max-w-2xl mx-auto">
+              "Education is not the learning of facts, but the training of the mind to think."
+            </p>
           </div>
-        ))}
+        </Reveal>
+
+        {/* EDUCATION GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {educationData.map((edu, index) => (
+            <Reveal
+              key={index}
+              options={{ interval: 200, origin: 'bottom' }}
+              className="h-full"
+            >
+              <div
+                className="
+                  group h-full flex flex-col 
+                  bg-secondary/20 border border-border rounded-2xl overflow-hidden
+                  transition-all duration-300 ease-out
+                  hover:bg-card hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-2 hover:border-primary/30
+                "
+              >
+                {/* IMAGE CONTAINER */}
+                {/* h-48 ensures consistent height for all images */}
+                <div className="relative w-full h-56 overflow-hidden bg-white">
+                  <Image
+                    unoptimized
+                    draggable="false"
+                    src={edu.image}
+                    alt={edu.school}
+                    fill
+                    className="object-contain p-6 transition-transform duration-500 group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                  {/* Overlay gradient for depth */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+
+                {/* CONTENT CONTAINER */}
+                <div className="flex flex-col flex-grow p-6 space-y-4">
+
+                  {/* Degree & School */}
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      {edu.degree}
+                    </h3>
+                    <p className="text-base font-semibold text-primary">
+                      {edu.school}
+                    </p>
+                  </div>
+
+                  {/* Divider line */}
+                  <div className="w-12 h-1 bg-primary/20 rounded-full group-hover:w-full group-hover:bg-primary/50 transition-all duration-500"></div>
+
+                  {/* Year */}
+                  <div className="mt-auto pt-2 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                    <Calendar size={16} className="text-primary" />
+                    {edu.period}
+                  </div>
+                </div>
+
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

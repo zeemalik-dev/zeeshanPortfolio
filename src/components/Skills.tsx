@@ -13,7 +13,7 @@ const Skills = () => {
       {/* Optional: subtle texture overlay */}
       <div className="absolute inset-0 bg-[url('/assets/grid-pattern.svg')] opacity-10 pointer-events-none"></div>
 
-      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl relative z-10">
+      <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl relative z-10">
         {/* HEADING */}
         <Reveal options={{ origin: 'top', distance: '40px' }}>
           <div className="text-center mb-16 space-y-4">
@@ -29,7 +29,7 @@ const Skills = () => {
 
         {/* SKILLS CONTAINER */}
         {/* Changed from 'grid' to 'flex flex-wrap' to allow variable widths */}
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="w-full flex flex-wrap justify-center gap-4">
           {skillsData.map((skill, index) => (
             <Reveal
               width='fit-content'

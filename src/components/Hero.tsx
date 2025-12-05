@@ -49,10 +49,10 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden py-12 lg:py-0 !pt-16">
+    <section id="home" className="relative min-h-[calc(100vh-100px)] flex items-center justify-center overflow-hidden py-12 lg:py-0 pt-20 lg:!pt-16">
 
       <div className="mx-auto px-6 sm:px-10 lg:px-12 w-full max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="w-full flex items-center justify-between lg:flex-row flex-col">
 
           {/* LEFT CONTENT (Text) */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1 space-y-6">

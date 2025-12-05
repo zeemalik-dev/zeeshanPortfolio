@@ -35,9 +35,9 @@ const Skills = () => {
             >
               <div
                 className="
-                  group relative flex items-center gap-3 
+                  group relative flex items-center md:gap-3 gap-2 
                   /* Dynamic padding: wider on sides */
-                  px-5 py-3.5
+                  px-3 md:px-5 py-2 md:py-3.5
                   rounded-full 
                   /* Glassmorphism */
                   bg-white/10 backdrop-blur-md border border-white/20
@@ -49,12 +49,12 @@ const Skills = () => {
               >
                 {/* ICON */}
                 <div className="shrink-0 text-white/90 group-hover:text-emerald-300 transition-colors duration-300 drop-shadow-sm">
-                  <skill.icon className="text-xl" />
+                  <skill.icon className="text-base md:text-xl" />
                 </div>
 
                 {/* SKILL NAME */}
                 {/* whitespace-nowrap prevents text from breaking into two lines */}
-                <span className="text-sm font-semibold text-white whitespace-nowrap group-hover:text-emerald-100 transition-colors">
+                <span className="text-xs md:text-sm font-semibold text-white whitespace-nowrap group-hover:text-emerald-100 transition-colors">
                   {skill.name}
                 </span>
               </div>

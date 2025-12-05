@@ -26,14 +26,13 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
-  // Track which images have fully loaded [true, false, false...]
+  // Track which images have fully loaded
   const [loadedImages, setLoadedImages] = useState<boolean[]>(
     new Array(project.images.length).fill(false)
   );
 
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // --- 1. PERFORMANCE: Intersection Observer ---
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -43,11 +42,9 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
     );
 
     if (cardRef.current) observer.observe(cardRef.current);
-
     return () => observer.disconnect();
   }, []);
 
-  // --- 2. AUTO PLAY LOGIC ---
   useEffect(() => {
     if (!isVisible || isHovered) return;
 
@@ -68,7 +65,6 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
     setCurrentImage((prev) => (prev === 0 ? project.images.length - 1 : prev - 1));
   };
 
-  // --- 3. HANDLE IMAGE LOAD ---
   const handleImageLoad = (index: number) => {
     setLoadedImages((prev) => {
       const newState = [...prev];
@@ -81,17 +77,27 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
     <div ref={cardRef} className="flex flex-col items-center group">
 
       {/* --- PHONE MOCKUP --- */}
+      {/* SIZING UPDATE:
+         Mobile: w-[260px] h-[540px] (Smaller to fit better)
+         Desktop: sm:w-[300px] sm:h-[620px] 
+      */}
       <div
-        className="relative w-[280px] h-[580px] sm:w-[300px] sm:h-[620px] transition-transform duration-500 hover:-translate-y-2"
+        className="relative w-[260px] h-[540px] sm:w-[300px] sm:h-[620px] transition-transform duration-500 hover:-translate-y-2"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Frame & Notch */}
-        <div className="absolute inset-0 rounded-[3rem] border-[14px] border-gray-900 bg-transparent shadow-2xl shadow-black/40 z-50 pointer-events-none"></div>
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[28px] w-[100px] bg-black rounded-b-2xl z-50 pointer-events-none"></div>
+        {/* Frame (Bezel) */}
+        {/* Added z-50 to frame to cover image edges */}
+        <div className="absolute inset-0 rounded-[3rem] border-[12px] sm:border-[14px] border-gray-900 bg-transparent shadow-2xl shadow-black/40 z-50 pointer-events-none"></div>
 
-        {/* Screen */}
-        <div className="relative w-full h-full rounded-[2.5rem] overflow-hidden bg-gray-900 z-10">
+        {/* Dynamic Island / Notch */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[25px] w-[90px] sm:h-[28px] sm:w-[100px] bg-black rounded-b-2xl z-50 pointer-events-none"></div>
+
+        {/* Screen Area */}
+        {/* FIX: Added `rounded-[2.2rem]` to match the frame curve slightly inside.
+           FIX: Added `overflow-hidden` and `z-10` to clip images strictly.
+        */}
+        <div className="relative w-full h-full rounded-[2.2rem] overflow-hidden bg-gray-900 z-10">
 
           {project.images.map((img, index) => (
             <div
@@ -100,10 +106,7 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
                 }`}
               aria-hidden={index !== currentImage}
             >
-              {/* LOADING SKELETON: 
-                  Visible only if the image hasn't loaded yet.
-                  Prevents the "white flash" or empty screen.
-              */}
+              {/* LOADING SKELETON */}
               {!loadedImages[index] && (
                 <div className="absolute inset-0 bg-gray-800 flex items-center justify-center animate-pulse">
                   <Loader2 className="w-8 h-8 text-primary animate-spin" />
@@ -117,9 +120,10 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
                 fill
                 className={`object-cover transition-opacity duration-500 ${loadedImages[index] ? 'opacity-100' : 'opacity-0'
                   }`}
-                sizes="(max-width: 768px) 100vw, 300px"
+                // Using exact sizes to prevent overflow visual bugs
+                sizes="(max-width: 640px) 260px, 300px"
                 priority={priority && index === 0}
-                onLoad={() => handleImageLoad(index)} // Triggers when the image is ready
+                onLoad={() => handleImageLoad(index)}
               />
             </div>
           ))}
@@ -144,24 +148,27 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
       </div>
 
       {/* --- INFO --- */}
-      <div className="mt-8 text-center max-w-[320px] space-y-4">
-        <h3 className="text-2xl font-bold text-foreground">{project.title}</h3>
+      <div className="mt-8 text-center max-w-[280px] sm:max-w-[320px] space-y-4">
+        <h3 className="text-xl sm:text-2xl font-bold text-foreground">{project.title}</h3>
         {project.description && <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>}
 
-        <div className="flex justify-center gap-3 pt-2">
+        <div className="flex justify-center flex-wrap gap-2 pt-2">
           {project.links?.preview && (
-            <Button size="sm" className="rounded-full gap-2 bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
+            <Button size="sm" className="rounded-full gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm h-8 sm:h-9" asChild>
               <a href={project.links.preview} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} /> Preview</a>
             </Button>
           )}
           {project.links?.playStore && (
-            <Button size="sm" variant="outline" className="rounded-full gap-2 border-primary/20 hover:bg-primary/10" asChild>
-              <a href={project.links.playStore} target="_blank" rel="noopener noreferrer"><Play size={14} /> Play Store</a>
+            <Button size="sm" variant="outline" className="rounded-full gap-2 border-primary/20 hover:bg-primary/10 text-xs sm:text-sm h-8 sm:h-9" asChild>
+              <a href={project.links.playStore} target="_blank" rel="noopener noreferrer"><Play size={14} />  Play Store</a>
             </Button>
           )}
           {project.links?.appStore && (
-            <Button size="sm" variant="outline" className="rounded-full gap-2 border-primary/20 hover:bg-primary/10" asChild>
-              <a href={project.links.appStore} target="_blank" rel="noopener noreferrer"><Apple size={14} /> App Store</a>
+            <Button size="sm" variant="outline" className="rounded-full gap-2 border-primary/20 hover:bg-primary/10 text-xs sm:text-sm h-8 sm:h-9" asChild>
+              <a href={project.links.appStore} target="_blank" rel="noopener noreferrer"><Apple size={14} />
+
+                [Image of Apple App Store logo]
+                App Store</a>
             </Button>
           )}
         </div>

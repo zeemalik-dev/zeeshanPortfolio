@@ -16,7 +16,7 @@ export const experienceData = [
   {
     company: 'WEB VISTA COMPANY',
     role: 'Flutter Developer | Team Tech Lead',
-    period: 'Sep 2024 - Present',
+    period: 'Sep 2024 - Oct 2025',
     logo: '/assets/images/companies/webvista.png',
     position: 'right',
   },

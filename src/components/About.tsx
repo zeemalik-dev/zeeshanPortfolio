@@ -24,19 +24,19 @@ const About = () => {
   }, []);
 
   return (
-    <section id="about" className="relative flex items-center justify-center overflow-hidden py-24 bg-secondary/20">
-      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
+    <section id="about" className="relative flex items-center justify-center overflow-hidden py-6 md:py-12 lg:py-24 bg-secondary/20">
+      <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
 
         {/* HEADING */}
         <Reveal options={{ origin: 'top', distance: '40px' }}>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-16 text-foreground flex items-center justify-center gap-3">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-8 md:mb-12 lg:mb-16 text-foreground flex items-center justify-center gap-3">
             <User className="w-8 h-8 md:w-12 md:h-12 text-foreground" />
             About <span className="text-primary">Me</span>
           </h2>
         </Reveal>
 
         {/* CONTENT WRAPPER */}
-        <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
+        <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-12 lg:gap-20">
 
           {/* LEFT: IMAGE */}
           {/* We keep this at 5/12 (approx 41%) so the flex-1 content takes the remaining space */}
@@ -45,7 +45,7 @@ const About = () => {
             className="w-full lg:!w-fit flex justify-center"
           >
             <div ref={tiltRef} className="relative cursor-pointer group">
-              <div className="relative w-[280px] sm:w-[320px] lg:w-[380px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 bg-background">
+              <div className="relative w-[260px] sm:w-[300px] lg:w-[360px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 bg-background">
                 <Image
                   draggable="false"
                   className="object-cover object-top transition-all duration-500 ease-out filter grayscale group-hover:grayscale-0 group-hover:scale-110"

@@ -86,10 +86,10 @@ const Experience = () => {
                     ></div>
 
                     {/* CARD CONTENT */}
-                    <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+                    <div className="flex gap-5 items-start sm:items-center">
 
                       {/* COMPANY LOGO (White bg to ensure logo pops) */}
-                      <div className="shrink-0 w-16 h-16 rounded-full bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden">
+                      <div className="shrink-0 size-12 md:size-16 rounded-full bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden">
                         <Image
                           src={exp.logo || '/assets/images/default-company.png'}
                           alt={exp.company}
@@ -101,13 +101,13 @@ const Experience = () => {
 
                       {/* TEXT INFO */}
                       <div className="flex-1 space-y-1">
-                        <h3 className="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+                        <h3 className="text-base sm:text-lg md:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">
                           {exp.role}
                         </h3>
-                        <h4 className="text-lg font-semibold text-white/90">
+                        <h4 className="text-sm sm:text-base md:text-lg font-semibold text-white/90">
                           {exp.company}
                         </h4>
-                        <div className="flex items-center gap-2 text-sm text-white/70 font-medium mt-1">
+                        <div className="flex items-center gap-2 text-xs sm:text-sm text-white/70 font-medium mt-1">
                           <Calendar size={14} className="text-emerald-300" />
                           {exp.period}
                         </div>

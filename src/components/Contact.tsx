@@ -47,7 +47,7 @@ const Contact = () => {
 
   return (
     <section id="contact" className="py-20 lg:py-28 bg-background relative overflow-hidden">
-      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl">
+      <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl">
 
         {/* HEADING */}
         <Reveal options={{ origin: 'top', distance: '40px' }}>
@@ -62,11 +62,11 @@ const Contact = () => {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 md:gap-12 lg:gap-20 items-center">
 
           {/* LEFT: IMAGE ILLUSTRATION */}
           <Reveal options={{ origin: 'left', duration: 1000 }} className="flex justify-center">
-            <div className="relative w-full max-w-[500px] aspect-square">
+            <div className="relative w-full max-w-[500px] aspect-square md:block hidden">
               {/* Blob Background */}
               <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
 

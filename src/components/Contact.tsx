@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Headset, User, Mail, Phone, MessageSquare, Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/button'; // Ensure this path is correct
 import Reveal from './Reveal';
 
 const Contact = () => {
@@ -75,7 +75,7 @@ const Contact = () => {
                 src="/assets/images/contact1.png"
                 alt="Contact Illustration"
                 fill
-                className="object-contain relative z-10 drop-shadow-2xl animate-float" // Add a custom float animation in CSS if desired
+                className="object-contain relative z-10 drop-shadow-2xl animate-float"
               />
             </div>
           </Reveal>
@@ -153,7 +153,9 @@ const Contact = () => {
                 <div>
                   <Button
                     type="submit"
+                    // REMOVED variant="portfolio" - this fixes the error
                     disabled={status === 'loading'}
+                    // Using className for styling instead
                     className="w-full py-6 text-lg font-bold rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all"
                   >
                     {status === 'loading' ? (

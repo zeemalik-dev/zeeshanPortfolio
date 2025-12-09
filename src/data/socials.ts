@@ -14,34 +14,39 @@ export const socialLinks = [
     icon: FaGithub,
     class: 'github',
   },
-  {
-    name: 'Facebook',
-    url: 'https://www.facebook.com/XtylishMAlik.Zeeshan.',
-    icon: FaFacebook,
-    class: 'facebook',
-  },
-  {
-    name: 'Instagram',
-    url: 'https://www.instagram.com/mr_nobii_47/',
-    icon: FaInstagram,
-    class: 'instagram',
-  },
+  // {
+  //   name: 'Facebook',
+  //   url: 'https://www.facebook.com/XtylishMAlik.Zeeshan.',
+  //   icon: FaFacebook,
+  //   class: 'facebook',
+  // },
+  // {
+  //   name: 'Instagram',
+  //   url: 'https://www.instagram.com/mr_nobii_47/',
+  //   icon: FaInstagram,
+  //   class: 'instagram',
+  // },
   {
     name: 'Upwork',
-    url: 'https://upwork.com', // Placeholder as per request
+    url: 'https://upwork.com',
     icon: SiUpwork,
     class: 'upwork',
   },
   {
     name: 'Fiverr',
-    url: 'https://fiverr.com', // Placeholder as per request
+    url: 'https://www.fiverr.com/shani_129',
     icon: SiFiverr,
     class: 'fiverr',
   },
   {
     name: "WhatsApp",
-    // Format: https://wa.me/<number> (No +, no spaces, strictly digits)
     url: "https://wa.me/923097325208",
     icon: SiWhatsapp,
+  },
+  {
+    name: 'Kwork',
+    url: 'https://kwork.com/user/zeemalik0110',
+    icon: '/assets/images/companies/kwork.svg',
+    class: 'kwork',
   },
 ];

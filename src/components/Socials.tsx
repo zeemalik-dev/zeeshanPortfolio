@@ -2,6 +2,7 @@
 'use client';
 
 import { socialLinks } from "@/data/socials";
+import Image from "next/image";
 
 export default function Socials() {
 
@@ -13,14 +14,21 @@ export default function Socials() {
         return 'hover:bg-[#0077b5] hover:border-[#0077b5]'; // LinkedIn Blue
       case 'github':
         return 'hover:bg-[#333333] hover:border-[#333333]'; // GitHub Dark
+      case 'facebook':
+        return 'hover:bg-[#1877F2] hover:border-[#1877F2]'; // Facebook Blue
+      case 'instagram':
+        return 'hover:bg-[#E4405F] hover:border-[#E4405F]'; // Instagram Pinkish
+      case 'whatsapp':
+        return 'hover:bg-[#25d366] hover:border-[#25d366]'; // WhatsApp Green
+      case 'fiverr':
+        return 'hover:bg-[#1DBF73] hover:border-[#1DBF73]'; // Fiverr Green
+      case 'upwork':
+        return 'hover:bg-[#6FDA44] hover:border-[#6FDA44]'; // Upwork Green
+      case 'kwork':
+        return 'hover:bg-[#FFA800] hover:border-[#FFA800]'; // Kwork Orange
       case 'twitter':
       case 'x':
         return 'hover:bg-black hover:border-black'; // X Black
-      case 'instagram':
-        // Instagram Gradient
-        return 'hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-transparent';
-      case 'whatsapp':
-        return 'hover:bg-[#25d366] hover:border-[#25d366]'; // Official WhatsApp Green
       default:
         return 'hover:bg-primary hover:border-primary';
     }
@@ -51,8 +59,19 @@ export default function Socials() {
                   ${hoverStyles}
                 `}
               >
-                {/* React Icons accepts size prop directly */}
-                <link.icon size={20} />
+                {/* Check if icon is string (image path) or component */}
+                {typeof link.icon === 'string' ? (
+                  <div className="relative size-7">
+                    <Image
+                      src={link.icon}
+                      alt={link.name}
+                      fill
+                      className="object-contain filter brightness-0 opacity-60 transition-all duration-300 hover:brightness-100 hover:opacity-100 invert-0 dark:invert"
+                    />
+                  </div>
+                ) : (
+                  <link.icon size={20} />
+                )}
               </a>
             </li>
           );

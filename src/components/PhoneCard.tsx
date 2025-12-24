@@ -77,10 +77,6 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
     <div ref={cardRef} className="flex flex-col items-center group">
 
       {/* --- PHONE MOCKUP --- */}
-      {/* SIZING UPDATE:
-         Mobile: w-[260px] h-[540px] (Smaller to fit better)
-         Desktop: sm:w-[300px] sm:h-[620px] 
-      */}
       <div
         className="relative w-[260px] h-[540px] sm:w-[300px] sm:h-[620px] transition-transform duration-500 hover:-translate-y-2"
         onMouseEnter={() => setIsHovered(true)}
@@ -88,15 +84,11 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
       >
         {/* Frame (Bezel) */}
         {/* Added z-50 to frame to cover image edges */}
-        <div className="absolute inset-0 rounded-[3rem] border-[12px] sm:border-[14px] border-gray-900 bg-transparent shadow-2xl shadow-black/40 z-50 pointer-events-none"></div>
+        <div className="absolute inset-0 rounded-[2rem] border-[10px] sm:border-[12px] border-gray-900 bg-transparent shadow-2xl shadow-black/40 z-50 pointer-events-none"></div>
 
         {/* Dynamic Island / Notch */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[25px] w-[90px] sm:h-[28px] sm:w-[100px] bg-black rounded-b-2xl z-50 pointer-events-none"></div>
-
         {/* Screen Area */}
-        {/* FIX: Added `rounded-[2.2rem]` to match the frame curve slightly inside.
-           FIX: Added `overflow-hidden` and `z-10` to clip images strictly.
-        */}
         <div className="relative w-full h-full rounded-[2.2rem] overflow-hidden bg-gray-900 z-10">
 
           {project.images.map((img, index) => (

@@ -87,14 +87,13 @@ const Footer = () => {
           <p>© {new Date().getFullYear()} Muhammad Zeeshan Aslam. All rights reserved.</p>
 
           <p className="flex items-center gap-1.5">
-            Designed with <Heart size={14} className="text-red-500 fill-red-500 animate-pulse" /> by
+            Designed and Developed with <Heart size={14} className="text-red-500 fill-red-500 animate-pulse" /> by
             <a
               href="https://marslanmustafa.com"
               target="_blank"
               rel="noopener noreferrer"
-              // SEO BOOST: Title tag gives context to search engines about the destination
               title="Muhammad Arslan - Full Stack Web Developer & UI/UX Designer"
-              className="font-medium text-foreground hover:text-primary hover:underline underline-offset-4 transition-colors"
+              className="font-medium text-foreground hover:text-primary underline underline-offset-4 transition-colors"
             >
               Muhammad Arslan
             </a>

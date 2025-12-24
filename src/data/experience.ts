@@ -14,6 +14,20 @@ export const experienceData = [
     position: 'left',
   },
   {
+    company: 'Upwork',
+    role: 'Flutter & FlutterFlow Developer',
+    period: '2022 - Present',
+    logo: '/assets/images/companies/upwork.png',
+    position: 'right',
+  },
+  {
+    company: 'Fiverr',
+    role: 'Data Entry Specialist | Flutter Developer',
+    period: '2021 - Present',
+    logo: '/assets/images/companies/fiverr.png',
+    position: 'left',
+  },
+  {
     company: 'WEB VISTA COMPANY',
     role: 'Flutter Developer | Team Tech Lead',
     period: 'Sep 2024 - Oct 2025',
@@ -39,20 +53,6 @@ export const experienceData = [
     role: 'Flutter Developer / Mobile App Developer',
     period: 'Dec 2022 - Aug 2024',
     logo: '/assets/images/companies/devsinn.png',
-    position: 'left',
-  },
-  {
-    company: 'Upwork',
-    role: 'Flutter & FlutterFlow Developer',
-    period: '2022 - Present',
-    logo: '/assets/images/companies/upwork.png',
-    position: 'right',
-  },
-  {
-    company: 'Fiverr',
-    role: 'Data Entry Specialist | Flutter Developer',
-    period: '2021 - Present',
-    logo: '/assets/images/companies/fiverr.png',
     position: 'left',
   },
 ];

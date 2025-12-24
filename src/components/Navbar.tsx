@@ -33,30 +33,42 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      const sections = document.querySelectorAll('section');
-      const scrollY = window.scrollY + 150;
-
-      sections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute('id');
-
-        if (id && scrollY >= top && scrollY < top + height) {
-          setActiveSection(id);
-        }
-      });
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const sections = document.querySelectorAll('section');
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -35% 0px', // Active when element takes up middle portion of screen
+      threshold: 0.1
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Logic to determine if this is the "best" match
+          // We can check if it's covering the significant part of the screen
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isMenuOpen
-          ? 'bg-background/80 backdrop-blur-md shadow-sm border-b border-border'
-          : 'bg-transparent'
+        ? 'bg-background/80 backdrop-blur-md shadow-sm border-b border-border'
+        : 'bg-transparent'
         }`}
     >
       {/* PADDING: px-6 (mobile), sm:px-10 (tablet), lg:px-12 (desktop) 

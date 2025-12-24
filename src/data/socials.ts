@@ -28,7 +28,7 @@ export const socialLinks = [
   // },
   {
     name: 'Upwork',
-    url: 'https://upwork.com',
+    url: 'https://www.upwork.com/freelancers/~01d8d332a61fe08ea5',
     icon: SiUpwork,
     class: 'upwork',
   },

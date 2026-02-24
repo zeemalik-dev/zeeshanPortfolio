@@ -37,9 +37,9 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="py-20 lg:py-28 min-h-screen bg-gradient-to-b from-secondary/30 to-background overflow-hidden"
+      className="py-8 lg:py-10 min-h-screen bg-gradient-to-b from-secondary/30 to-background overflow-hidden"
     >
-      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
+      <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
 
         {/* HEADING */}
         <Reveal options={{ origin: 'top', distance: '40px' }}>
@@ -96,8 +96,8 @@ const Projects = () => {
                   <button
                     onClick={() => setActiveSubTab('mobile')}
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeSubTab === 'mobile'
-                        ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                      ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
                       }`}
                   >
                     <Smartphone size={16} />
@@ -110,8 +110,8 @@ const Projects = () => {
                   <button
                     onClick={() => setActiveSubTab('web')}
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeSubTab === 'web'
-                        ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                      ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
                       }`}
                   >
                     <LayoutTemplate size={16} />
@@ -124,8 +124,8 @@ const Projects = () => {
                   <button
                     onClick={() => setActiveSubTab('desktop')}
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeSubTab === 'desktop'
-                        ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                      ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
                       }`}
                   >
                     <Monitor size={16} />
@@ -141,8 +141,8 @@ const Projects = () => {
             {currentProjects && currentProjects.length > 0 ? (
               <div
                 className={`grid gap-12 lg:gap-16 justify-items-center ${activeSubTab === 'mobile'
-                    ? 'grid-cols-1 lg:grid-cols-2 xl:grid-cols-3' // Mobile: up to 3 cols
-                    : 'grid-cols-1 lg:grid-cols-2 max-w-5xl mx-auto' // Desktop/Web: Max 2 cols (2x2)
+                  ? 'grid-cols-1 lg:grid-cols-2 xl:grid-cols-3' // Mobile: up to 3 cols
+                  : 'grid-cols-1 lg:grid-cols-2 max-w-5xl mx-auto' // Desktop/Web: Max 2 cols (2x2)
                   }`}
               >
                 {currentProjects.map((project, index) => (

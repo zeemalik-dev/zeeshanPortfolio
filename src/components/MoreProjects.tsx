@@ -142,7 +142,7 @@ const MoreProjects = () => {
           {gallery.map((item, index) => (
             <Reveal
               key={item.title}
-              options={{ origin: 'bottom', distance: '30px', delay: (index % 4) * 100 }}
+              options={{ origin: 'bottom', distance: '20px', delay: (index % 4) * 80, viewFactor: 0.05, reset: false }}
             >
               <div className="group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300 border border-primary/20 hover:border-primary/50 flex flex-col h-full shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
                 <div className="relative h-48 overflow-hidden">

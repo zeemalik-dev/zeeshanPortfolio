@@ -26,7 +26,7 @@ export default function Home() {
       </Reveal>
 
       {/* Projects: Coming from Right */}
-      <Reveal options={{ origin: 'right', distance: '100px' }}>
+      <Reveal options={{ origin: 'right', distance: '2px' }}>
         <Projects />
       </Reveal>
 
@@ -35,7 +35,7 @@ export default function Home() {
       </Reveal>
 
       {/* Skills: Coming from Left */}
-      <Reveal options={{ origin: 'left', distance: '100px', duration: 1200 }}>
+      <Reveal options={{ origin: 'left', distance: '10px', duration: 1000 }}>
         <Skills />
       </Reveal>
 
@@ -45,7 +45,7 @@ export default function Home() {
       </Reveal>
 
       {/* Experience: Reveal with slight stagger or delay */}
-      <Reveal options={{ interval: 200 }}>
+      <Reveal options={{ interval: 100 }}>
         <Experience />
       </Reveal>
 

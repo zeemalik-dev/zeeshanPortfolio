@@ -6,15 +6,15 @@ import { experienceData } from '@/data/experience';
 import Reveal from './Reveal';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
-const Experience = () => {
+const Experience = ({ className }: { className?: string }) => {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   return (
-    <section id="experience" className="py-20 lg:py-28 bg-secondary/20 relative overflow-hidden">
+    <section id="experience" className={`bg-secondary/20 relative overflow-hidden ${className || ''}`}>
       <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl">
 
         {/* HEADING */}
-        <Reveal options={{ origin: 'top', distance: '40px' }}>
-          <div className="text-center mb-16 space-y-4">
+        <Reveal options={{ origin: 'top', distance: '20px' }}>
+          <div className="text-center mb-12 space-y-4">
             <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
               <Briefcase className="w-8 h-8 md:w-12 md:h-12 text-primary" />
               My <span className="text-primary">Experience</span>
@@ -56,7 +56,7 @@ const Experience = () => {
                   `}
                   options={{
                     origin: isDesktop ? (isLeft ? 'left' : 'right') : 'bottom',
-                    distance: '50px',
+                    distance: '20px',
                     duration: 800
                   }}
                 >

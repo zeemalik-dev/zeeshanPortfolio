@@ -119,15 +119,16 @@ const gallery = [
   }
 ];
 
-const MoreProjects = () => {
+const MoreProjects = ({ className }: { className?: string }) => {
   return (
     <section
       id="more-projects"
-      className="py-10 lg:py-16 bg-background overflow-hidden"
+      className={`min-h-[50vh] bg-gradient-to-b from-background to-secondary/30 overflow-hidden ${className || ''}`}
     >
       <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
-        <Reveal options={{ origin: 'top', distance: '2px' }}>
-          <div className="text-center mb-10 space-y-4">
+        {/* HEADING */}
+        <Reveal options={{ origin: 'top', distance: '20px' }}>
+          <div className="text-center mb-12 space-y-4">
             <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
               <LayoutGrid className="w-8 h-8 md:w-12 md:h-12 text-primary" />
               More To <span className="text-primary">View</span>

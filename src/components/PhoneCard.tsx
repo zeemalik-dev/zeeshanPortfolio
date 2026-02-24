@@ -78,7 +78,7 @@ const PhoneCard = ({ project, priority = false }: ProjectProps) => {
 
       {/* --- PHONE MOCKUP --- */}
       <div
-        className="relative w-[260px] h-[540px] sm:w-[300px] sm:h-[620px] transition-transform duration-500 hover:-translate-y-2"
+        className="relative w-[260px] h-[540px] sm:w-[280px] sm:h-[580px] transition-transform duration-500 hover:-translate-y-2"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >

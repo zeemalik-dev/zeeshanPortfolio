@@ -4,26 +4,27 @@ import Image from 'next/image';
 import { LayoutGrid, ExternalLink, Github } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 
-const gallery = [
-  { id: "1XCkNyZ7aB2zREntvfn98E3WhJVjAKopZ" },
-  { id: "1DNK63aJPqahiJ4TUMo1UD4-I1PoKkiuH" },
-  { id: "1nE_r9Kg2XHOh7XJ_F3MhAdu8TmNYY1A_" },
-  { id: "1RFyb-j4BYuXe7iURMwRwWZkcxG99Q03V" },
-  { id: "19QGgdy8cEA_PAAyvcGG-4zhAO4ctwCtl" },
-  { id: "1Bhc3FBNQv4LEnEeABNQsyljJKcnubacP" },
-  { id: "1WMUFVxgh8biQRvHdi5AWHQvOn4zwTTBH" },
-  { id: "13o7W12ILGqDOnYCXtEelArjuu3MTb1Wd" },
-  { id: "1fMZERv3GpgDXb8mp74njBvnsYv5hXN0F" },
-  { id: "1QG5nT-7TTVCDzcJSgsnHK7HZ2p935rea" },
-  { id: "1NDLSRLNMHbebVpndioLqzVwYyWKx5j-v" },
-  { id: "1B5iDKtRcIt1thwz8rhm2rAUWwIxZXf5a" },
-  { id: "1KoxOIYGBnPoEfPmfp8Xzd6DWXktDZsSs" },
-  { id: "1aAu2K7sVPtClsvsAxTfEnN0Qh7wHg3Yc" }
-].map((item, index) => ({
-  id: item.id,
-  title: `BKMC Teacher App ${index + 1}`,
+const galleryData = [
+  { image: "https://drive.google.com/uc?export=view&id=1XCkNyZ7aB2zREntvfn98E3WhJVjAKopZ", title: "Actimus App" },
+  { image: "https://drive.google.com/uc?export=view&id=1DNK63aJPqahiJ4TUMo1UD4-I1PoKkiuH", title: "Barkat TV App" },
+  { image: "https://drive.google.com/uc?export=view&id=1nE_r9Kg2XHOh7XJ_F3MhAdu8TmNYY1A_", title: "Car Seat App" },
+  { image: "https://drive.google.com/uc?export=view&id=1RFyb-j4BYuXe7iURMwRwWZkcxG99Q03V", title: "Fleet Deals App" },
+  { image: "https://drive.google.com/uc?export=view&id=19QGgdy8cEA_PAAyvcGG-4zhAO4ctwCtl", title: "Food Link App" },
+  { image: "https://drive.google.com/uc?export=view&id=1Bhc3FBNQv4LEnEeABNQsyljJKcnubacP", title: "Kids Play App" },
+  { image: "https://drive.google.com/uc?export=view&id=1WMUFVxgh8biQRvHdi5AWHQvOn4zwTTBH", title: "Medica Center App" },
+  { image: "https://drive.google.com/uc?export=view&id=13o7W12ILGqDOnYCXtEelArjuu3MTb1Wd", title: "Memo-ri App" },
+  { image: "https://drive.google.com/uc?export=view&id=1fMZERv3GpgDXb8mp74njBvnsYv5hXN0F", title: "Next-Gen App" },
+  { image: "https://drive.google.com/uc?export=view&id=1QG5nT-7TTVCDzcJSgsnHK7HZ2p935rea", title: "Power Zone App" },
+  { image: "https://drive.google.com/uc?export=view&id=1NDLSRLNMHbebVpndioLqzVwYyWKx5j-v", title: "Teel App" },
+  { image: "https://drive.google.com/uc?export=view&id=1B5iDKtRcIt1thwz8rhm2rAUWwIxZXf5a", title: "Temp Mail App" },
+  { image: "https://drive.google.com/uc?export=view&id=1KoxOIYGBnPoEfPmfp8Xzd6DWXktDZsSs", title: "What&Event App" },
+  { image: "https://drive.google.com/uc?export=view&id=1aAu2K7sVPtClsvsAxTfEnN0Qh7wHg3Yc", title: "Word Wave App" }
+];
+
+const gallery = galleryData.map((item) => ({
+  title: item.title,
   description: "Flutter app for teachers to manage student records, mark attendance, upload exam results, and notify daily diary.",
-  images: `https://drive.google.com/uc?export=view&id=${item.id}`,
+  images: item.image,
   tags: ["Flutter", "Firebase", "APIs Integration", "Push Notifications"],
   liveLink: "https://play.google.com/store/apps/details?id=com.bkmc_teacher&pcampaignid=web_share",
   codeLink: "#"
@@ -35,8 +36,8 @@ const MoreProjects = () => {
       id="more-projects"
       className="py-10 lg:py-16 bg-background overflow-hidden"
     >
-      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
-        <Reveal options={{ origin: 'top', distance: '40px' }}>
+      <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
+        <Reveal options={{ origin: 'top', distance: '2px' }}>
           <div className="text-center mb-10 space-y-4">
             <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
               <LayoutGrid className="w-8 h-8 md:w-12 md:h-12 text-primary" />
@@ -51,7 +52,7 @@ const MoreProjects = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
           {gallery.map((item, index) => (
             <Reveal
-              key={item.id}
+              key={item.title}
               options={{ origin: 'bottom', distance: '30px', delay: (index % 4) * 100 }}
             >
               <div className="group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300 border border-primary/20 hover:border-primary/50 flex flex-col h-full shadow-[0_4px_30px_rgba(0,0,0,0.1)]">

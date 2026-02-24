@@ -8,6 +8,7 @@ import Education from '@/components/Education';
 import Experience from '@/components/Experience';
 import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
+import MoreProjects from '@/components/MoreProjects';
 import Reveal from '@/components/Reveal'; // Import the new wrapper
 
 export default function Home() {
@@ -27,6 +28,10 @@ export default function Home() {
       {/* Projects: Coming from Right */}
       <Reveal options={{ origin: 'right', distance: '100px' }}>
         <Projects />
+      </Reveal>
+
+      <Reveal>
+        <MoreProjects />
       </Reveal>
 
       {/* Skills: Coming from Left */}

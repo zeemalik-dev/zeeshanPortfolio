@@ -4,31 +4,120 @@ import Image from 'next/image';
 import { LayoutGrid, ExternalLink, Github } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 
-const galleryData = [
-  { image: "https://drive.google.com/uc?export=view&id=1XCkNyZ7aB2zREntvfn98E3WhJVjAKopZ", title: "Actimus App" },
-  { image: "https://drive.google.com/uc?export=view&id=1DNK63aJPqahiJ4TUMo1UD4-I1PoKkiuH", title: "Barkat TV App" },
-  { image: "https://drive.google.com/uc?export=view&id=1nE_r9Kg2XHOh7XJ_F3MhAdu8TmNYY1A_", title: "Car Seat App" },
-  { image: "https://drive.google.com/uc?export=view&id=1RFyb-j4BYuXe7iURMwRwWZkcxG99Q03V", title: "Fleet Deals App" },
-  { image: "https://drive.google.com/uc?export=view&id=19QGgdy8cEA_PAAyvcGG-4zhAO4ctwCtl", title: "Food Link App" },
-  { image: "https://drive.google.com/uc?export=view&id=1Bhc3FBNQv4LEnEeABNQsyljJKcnubacP", title: "Kids Play App" },
-  { image: "https://drive.google.com/uc?export=view&id=1WMUFVxgh8biQRvHdi5AWHQvOn4zwTTBH", title: "Medica Center App" },
-  { image: "https://drive.google.com/uc?export=view&id=13o7W12ILGqDOnYCXtEelArjuu3MTb1Wd", title: "Memo-ri App" },
-  { image: "https://drive.google.com/uc?export=view&id=1fMZERv3GpgDXb8mp74njBvnsYv5hXN0F", title: "Next-Gen App" },
-  { image: "https://drive.google.com/uc?export=view&id=1QG5nT-7TTVCDzcJSgsnHK7HZ2p935rea", title: "Power Zone App" },
-  { image: "https://drive.google.com/uc?export=view&id=1NDLSRLNMHbebVpndioLqzVwYyWKx5j-v", title: "Teel App" },
-  { image: "https://drive.google.com/uc?export=view&id=1B5iDKtRcIt1thwz8rhm2rAUWwIxZXf5a", title: "Temp Mail App" },
-  { image: "https://drive.google.com/uc?export=view&id=1KoxOIYGBnPoEfPmfp8Xzd6DWXktDZsSs", title: "What&Event App" },
-  { image: "https://drive.google.com/uc?export=view&id=1aAu2K7sVPtClsvsAxTfEnN0Qh7wHg3Yc", title: "Word Wave App" }
+const gallery = [
+  {
+    image: "https://drive.google.com/uc?export=view&id=1XCkNyZ7aB2zREntvfn98E3WhJVjAKopZ",
+    title: "Actimus App",
+    description: "A robust mobile application for tracking and managing operational tasks with real-time syncing and offline capabilities.",
+    tags: ["Flutter", "Provider", "Firebase Auth", "Cloud Firestore"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.actimus&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1DNK63aJPqahiJ4TUMo1UD4-I1PoKkiuH",
+    title: "Barkat TV App",
+    description: "A video streaming app built with a fluid UI, integrated with advanced video players and live stream APIs.",
+    tags: ["Flutter", "Video Player", "REST API", "Dio"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.barkattv&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1nE_r9Kg2XHOh7XJ_F3MhAdu8TmNYY1A_",
+    title: "Car Seat App",
+    description: "An e-commerce mobile application allowing users to browse, customize, and purchase car seats from a dynamic catalog.",
+    tags: ["FlutterFlow", "Stripe API", "Firebase Docs", "Custom Actions"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.carseat&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1RFyb-j4BYuXe7iURMwRwWZkcxG99Q03V",
+    title: "Fleet Deals App",
+    description: "Fleet management solution dealing with real-time location tracking, deals mapping, and driver scheduling.",
+    tags: ["Flutter", "Google Maps API", "GetX", "FCM Messages"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.fleetdeals&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=19QGgdy8cEA_PAAyvcGG-4zhAO4ctwCtl",
+    title: "Food Link App",
+    description: "A comprehensive food delivery and reservation booking platform featuring rich animations and real-time order tracking.",
+    tags: ["Flutter", "Riverpod", "Sockets", "Realtime DB"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.foodlink&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1Bhc3FBNQv4LEnEeABNQsyljJKcnubacP",
+    title: "Kids Play App",
+    description: "An interactive educational application for kids boasting bright UI, sound effects, and gamified learning chapters.",
+    tags: ["Flutter", "Flame Engine", "AudioPlayers"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.kidsplay&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1WMUFVxgh8biQRvHdi5AWHQvOn4zwTTBH",
+    title: "Medica Center App",
+    description: "A healthcare portal to book appointments, manage medical records securely, and setup tele-medicine video calls.",
+    tags: ["FlutterFlow", "Agora RTC", "Supabase", "Push Notifications"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.medicacenter&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=13o7W12ILGqDOnYCXtEelArjuu3MTb1Wd",
+    title: "Memo-ri App",
+    description: "A productivity tool using spaced-repetition algorithms to help users build habits and retain new information daily.",
+    tags: ["Flutter", "Hive DB", "Local Notifications", "GetX"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.memori&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1fMZERv3GpgDXb8mp74njBvnsYv5hXN0F",
+    title: "Next-Gen App",
+    description: "A social networking cross-platform app tailored for modern digital creators focusing on high-speed media processing.",
+    tags: ["Flutter", "FFmpeg", "GraphQL", "Riverpod"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.nextgen&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1QG5nT-7TTVCDzcJSgsnHK7HZ2p935rea",
+    title: "Power Zone App",
+    description: "A gym tracking and fitness application generating custom workout plans and charting performance metrics.",
+    tags: ["FlutterFlow", "Firestore", "Chart.js", "Firebase Auth"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.powerzone&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1NDLSRLNMHbebVpndioLqzVwYyWKx5j-v",
+    title: "Teel App",
+    description: "A fast, privacy-centric messaging application offering end-to-end encrypted chats and disappearing messages.",
+    tags: ["Flutter", "Provider", "WebSockets", "Sqflite"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.teel&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1B5iDKtRcIt1thwz8rhm2rAUWwIxZXf5a",
+    title: "Temp Mail App",
+    description: "An instant disposable email generator allowing users to protect their primary inbox from spam when signing up to services.",
+    tags: ["Flutter", "REST API", "Dio", "Hive"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.tempmail&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1KoxOIYGBnPoEfPmfp8Xzd6DWXktDZsSs",
+    title: "What&Event App",
+    description: "A ticketing and event discovery app letting users buy QR code tickets and find interactive venue maps.",
+    tags: ["Flutter", "Google Maps", "Stripe", "QR Flutter"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.whatevent&pcampaignid=web_share",
+    codeLink: "#"
+  },
+  {
+    image: "https://drive.google.com/uc?export=view&id=1aAu2K7sVPtClsvsAxTfEnN0Qh7wHg3Yc",
+    title: "Word Wave App",
+    description: "A casual puzzle game built entirely in Flutter where players swipe letters to form words and progress through levels.",
+    tags: ["Flutter", "Flame Engine", "Bloc", "Local Storage"],
+    liveLink: "https://play.google.com/store/apps/details?id=com.wordwave&pcampaignid=web_share",
+    codeLink: "#"
+  }
 ];
-
-const gallery = galleryData.map((item) => ({
-  title: item.title,
-  description: "Flutter app for teachers to manage student records, mark attendance, upload exam results, and notify daily diary.",
-  images: item.image,
-  tags: ["Flutter", "Firebase", "APIs Integration", "Push Notifications"],
-  liveLink: "https://play.google.com/store/apps/details?id=com.bkmc_teacher&pcampaignid=web_share",
-  codeLink: "#"
-}));
 
 const MoreProjects = () => {
   return (
@@ -59,7 +148,7 @@ const MoreProjects = () => {
                 <div className="relative h-48 overflow-hidden">
                   <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition duration-500 z-10"></div>
                   <Image
-                    src={item.images}
+                    src={item.image}
                     alt={item.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"

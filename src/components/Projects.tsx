@@ -60,10 +60,7 @@ const Projects = ({ className }: { className?: string }) => {
           className="w-full flex flex-col items-center"
         >
           {/* MAIN AND SUB TABS CONTAINER */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mb-12 w-full">
-
-            {/* MAIN TABS (Technology) */}
-            {/* <Reveal options={{ origin: 'top', delay: 200 }}> */}
+          {/* <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mb-12 w-full">
             <TabsList className="bg-secondary/30 p-2 rounded-full border border-primary/20 shadow-inner h-auto gap-2">
               <TabsTrigger
                 value="flutter"
@@ -88,13 +85,8 @@ const Projects = ({ className }: { className?: string }) => {
                 FlutterFlow
               </TabsTrigger>
             </TabsList>
-            {/* </Reveal> */}
-
-            {/* SUB TABS (Platform) - Only show if there are MULTIPLE platforms available */}
-            {availablePlatforms.length > 1 && (
-              // <Reveal options={{ origin: 'top', delay: 300 }}>
+ {availablePlatforms.length > 1 && (
               <div className="flex bg-secondary/20 p-1.5 rounded-full gap-2 border border-border shadow-sm">
-                {/* Mobile Tab */}
                 {projectsConfig[activeTab].mobile && (
                   <button
                     onClick={() => setActiveSubTab('mobile')}
@@ -108,7 +100,6 @@ const Projects = ({ className }: { className?: string }) => {
                   </button>
                 )}
 
-                {/* Web Tab */}
                 {projectsConfig[activeTab].web && (
                   <button
                     onClick={() => setActiveSubTab('web')}
@@ -122,7 +113,6 @@ const Projects = ({ className }: { className?: string }) => {
                   </button>
                 )}
 
-                {/* Desktop Tab */}
                 {projectsConfig[activeTab].desktop && (
                   <button
                     onClick={() => setActiveSubTab('desktop')}
@@ -136,9 +126,8 @@ const Projects = ({ className }: { className?: string }) => {
                   </button>
                 )}
               </div>
-              // </Reveal>
             )}
-          </div>
+          </div> */}
 
           {/* CONTENT GRID */}
           <div className="w-full">

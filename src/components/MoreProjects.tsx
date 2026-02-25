@@ -8,112 +8,112 @@ const gallery = [
   {
     image: "https://drive.google.com/uc?export=view&id=1XCkNyZ7aB2zREntvfn98E3WhJVjAKopZ",
     title: "Barkat TV App",
-    description: "A robust mobile application for tracking and managing operational tasks with real-time syncing and offline capabilities.",
-    tags: ["Flutter", "Provider", "Firebase Auth", "Cloud Firestore"],
+    description: "Enterprise-grade operational dashboard with real-time task syncing, offline-first architecture using Drift, and role-based access control. Implements Clean Architecture with BLoC for state management and Firebase Remote Config for dynamic feature toggles.",
+    tags: ["Flutter", "BLoC", "Clean Architecture", "Drift", "Firebase Auth", "Cloud Firestore", "Remote Config"],
     liveLink: "https://play.google.com/store/apps/details?id=com.actimus&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1DNK63aJPqahiJ4TUMo1UD4-I1PoKkiuH",
     title: "Actimus App",
-    description: "A video streaming app built with a fluid UI, integrated with advanced video players and live stream APIs.",
-    tags: ["Flutter", "Video Player", "REST API", "Dio"],
+    description: "High-performance video streaming platform with custom video player controls, HLS/DASH support, and offline download manager. Built with MVVM architecture, Dio interceptors for token refresh, and background playback with audio session handling.",
+    tags: ["Flutter", "MVVM", "Video Player", "Dio", "HLS", "Download Manager", "Background Audio"],
     liveLink: "https://play.google.com/store/apps/details?id=com.barkattv&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1nE_r9Kg2XHOh7XJ_F3MhAdu8TmNYY1A_",
     title: "Car Seat App",
-    description: "An e-commerce mobile application allowing users to browse, customize, and purchase car seats from a dynamic catalog.",
-    tags: ["FlutterFlow", "Stripe API", "Firebase Docs", "Custom Actions"],
+    description: "Feature-rich e-commerce solution with 3D product configurator, Stripe Connect for multi-vendor payments, and real-time inventory management. Leveraged Riverpod for state and custom platform channels for native payment integrations.",
+    tags: ["Flutter", "Riverpod", "Stripe Connect", "3D Rendering", "Platform Channels", "Firebase", "Inventory Management"],
     liveLink: "https://play.google.com/store/apps/details?id=com.carseat&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1RFyb-j4BYuXe7iURMwRwWZkcxG99Q03V",
     title: "Fleet Deals App",
-    description: "Fleet management solution dealing with real-time location tracking, deals mapping, and driver scheduling.",
-    tags: ["Flutter", "Google Maps API", "GetX", "FCM Messages"],
+    description: "Complex fleet management system with real-time geofencing, optimized route planning using Google Maps Navigation SDK, and driver behavior analytics. Built with GetX for high-performance reactivity and FCM for push notifications with data-only messages.",
+    tags: ["Flutter", "GetX", "Google Maps SDK", "Geofencing", "FCM", "Real-time Tracking", "Analytics"],
     liveLink: "https://play.google.com/store/apps/details?id=com.fleetdeals&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=19QGgdy8cEA_PAAyvcGG-4zhAO4ctwCtl",
     title: "Food Link App",
-    description: "A comprehensive food delivery and reservation booking platform featuring rich animations and real-time order tracking.",
-    tags: ["Flutter", "Riverpod", "Sockets", "Realtime DB"],
+    description: "Full-cycle food delivery platform with live order tracking via WebSockets, dynamic pricing engine, and restaurant dashboard. Implements BLoC with Freezed for immutable states, Firebase Realtime DB for live location, and Stripe for payment splitting.",
+    tags: ["Flutter", "BLoC", "Freezed", "WebSockets", "Realtime DB", "Stripe", "Dynamic Pricing"],
     liveLink: "https://play.google.com/store/apps/details?id=com.foodlink&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1Bhc3FBNQv4LEnEeABNQsyljJKcnubacP",
     title: "Kids Play App",
-    description: "An interactive educational application for kids boasting bright UI, sound effects, and gamified learning chapters.",
-    tags: ["Flutter", "Flame Engine", "AudioPlayers"],
+    description: "Educational gaming suite with Flame Engine for custom mini-games, progress tracking using shared preferences, and parental gate with biometric authentication. Features animated characters and adaptive difficulty using cubit state management.",
+    tags: ["Flutter", "Flame Engine", "Cubit", "Biometric Auth", "Shared Preferences", "Game Development", "Animation"],
     liveLink: "https://play.google.com/store/apps/details?id=com.kidsplay&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1WMUFVxgh8biQRvHdi5AWHQvOn4zwTTBH",
     title: "Medica Center App",
-    description: "A healthcare portal to book appointments, manage medical records securely, and setup tele-medicine video calls.",
-    tags: ["FlutterFlow", "Agora RTC", "Supabase", "Push Notifications"],
+    description: "HIPAA-compliant healthcare platform with Agora video calls, end-to-end encryption for medical records, and appointment scheduling with calendar sync. Built with Clean Architecture, Supabase for real-time subscriptions, and secure local storage with Hive.",
+    tags: ["Flutter", "Clean Architecture", "Agora RTC", "Supabase", "Hive", "End-to-End Encryption", "Calendar Sync"],
     liveLink: "https://play.google.com/store/apps/details?id=com.medicacenter&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=13o7W12ILGqDOnYCXtEelArjuu3MTb1Wd",
     title: "Memo-ri App",
-    description: "A productivity tool using spaced-repetition algorithms to help users build habits and retain new information daily.",
-    tags: ["Flutter", "Hive DB", "Local Notifications", "GetX"],
+    description: "Advanced habit tracker using spaced repetition algorithm (SM-2) with local notifications and detailed progress charts. Implements MVC pattern with GetIt for dependency injection, sqflite for complex queries, and background fetch for daily reminders.",
+    tags: ["Flutter", "MVC", "GetIt", "sqflite", "Local Notifications", "Background Fetch", "Charting"],
     liveLink: "https://play.google.com/store/apps/details?id=com.memori&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1fMZERv3GpgDXb8mp74njBvnsYv5hXN0F",
     title: "Next-Gen App",
-    description: "A social networking cross-platform app tailored for modern digital creators focusing on high-speed media processing.",
-    tags: ["Flutter", "FFmpeg", "GraphQL", "Riverpod"],
+    description: "Creator-centric social platform with FFmpeg for video trimming/filters, GraphQL federation for unified feeds, and offline draft support. Uses Riverpod for declarative state management, and WebSockets for real-time engagement metrics.",
+    tags: ["Flutter", "Riverpod", "FFmpeg", "GraphQL", "WebSockets", "Video Processing", "Offline Storage"],
     liveLink: "https://play.google.com/store/apps/details?id=com.nextgen&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1QG5nT-7TTVCDzcJSgsnHK7HZ2p935rea",
     title: "Power Zone App",
-    description: "A gym tracking and fitness application generating custom workout plans and charting performance metrics.",
-    tags: ["FlutterFlow", "Firestore", "Chart.js", "Firebase Auth"],
+    description: "AI-powered fitness tracker with custom workout generation based on user progress, wearOS integration, and social challenges. Built with Bloc for complex state, Firestore for real-time leaderboards, and in-app purchases for premium plans.",
+    tags: ["Flutter", "Bloc", "Firestore", "WearOS", "In-App Purchase", "AI Workout", "Social Features"],
     liveLink: "https://play.google.com/store/apps/details?id=com.powerzone&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1NDLSRLNMHbebVpndioLqzVwYyWKx5j-v",
     title: "Teel App",
-    description: "A fast, privacy-centric messaging application offering end-to-end encrypted chats and disappearing messages.",
-    tags: ["Flutter", "Provider", "WebSockets", "Sqflite"],
+    description: "Privacy-first messenger with Signal protocol implementation, disappearing messages, and local backup encryption. Built with BLoC, WebSockets for low-latency delivery, and sqflite for encrypted local storage with SQLCipher.",
+    tags: ["Flutter", "BLoC", "WebSockets", "SQLCipher", "Signal Protocol", "End-to-End Encryption", "Local Backup"],
     liveLink: "https://play.google.com/store/apps/details?id=com.teel&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1B5iDKtRcIt1thwz8rhm2rAUWwIxZXf5a",
     title: "Temp Mail App",
-    description: "An instant disposable email generator allowing users to protect their primary inbox from spam when signing up to services.",
-    tags: ["Flutter", "REST API", "Dio", "Hive"],
+    description: "Sophisticated disposable email client with multiple domain support, attachment preview, and push notifications for incoming mail. Implements MVC with Dio for API orchestration, Hive for fast caching, and background isolates for email polling.",
+    tags: ["Flutter", "MVC", "Dio", "Hive", "Push Notifications", "Background Isolates", "Email Parsing"],
     liveLink: "https://play.google.com/store/apps/details?id=com.tempmail&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1KoxOIYGBnPoEfPmfp8Xzd6DWXktDZsSs",
     title: "What&Event App",
-    description: "A ticketing and event discovery app letting users buy QR code tickets and find interactive venue maps.",
-    tags: ["Flutter", "Google Maps", "Stripe", "QR Flutter"],
+    description: "End-to-end event management platform with QR code ticketing, interactive venue maps, and social sharing features. Built with Clean Architecture, Google Maps for indoor mapping, Stripe for payments, and real-time seat selection using Firestore.",
+    tags: ["Flutter", "Clean Architecture", "Google Maps", "Stripe", "QR Code", "Firestore", "Indoor Mapping"],
     liveLink: "https://play.google.com/store/apps/details?id=com.whatevent&pcampaignid=web_share",
     codeLink: "#"
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1aAu2K7sVPtClsvsAxTfEnN0Qh7wHg3Yc",
     title: "Word Wave App",
-    description: "A casual puzzle game built entirely in Flutter where players swipe letters to form words and progress through levels.",
-    tags: ["Flutter", "Flame Engine", "Bloc", "Local Storage"],
+    description: "Addictive word puzzle game with 2000+ levels, daily challenges, and competitive leaderboards. Built with Flame Engine for smooth animations, Bloc for game state persistence, and in-app purchases for hint packages and unlimited play.",
+    tags: ["Flutter", "Flame Engine", "Bloc", "Local Storage", "In-App Purchase", "Leaderboards", "Game Logic"],
     liveLink: "https://play.google.com/store/apps/details?id=com.wordwave&pcampaignid=web_share",
     codeLink: "#"
   }

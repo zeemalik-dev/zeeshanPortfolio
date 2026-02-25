@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { LayoutGrid, ExternalLink, Github } from 'lucide-react';
+import { LayoutGrid, ExternalLink, Github, Laptop } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 
 const gallery = [
@@ -127,7 +127,18 @@ const MoreProjects = ({ className }: { className?: string }) => {
     >
       <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
         {/* HEADING */}
-        <Reveal options={{ origin: 'top', distance: '20px' }}>
+        <Reveal options={{ origin: 'top', distance: '40px' }}>
+          <div className="text-center mb-10 space-y-4">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
+              <Laptop className="w-8 h-8 md:w-12 md:h-12 text-primary" />
+              My <span className="text-primary">Projects</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Swipe through my latest applications built with Flutter and FlutterFlow.
+            </p>
+          </div>
+        </Reveal>
+        {/* <Reveal options={{ origin: 'top', distance: '20px' }}>
           <div className="text-center mb-12 space-y-4">
             <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
               <LayoutGrid className="w-8 h-8 md:w-12 md:h-12 text-primary" />
@@ -137,7 +148,7 @@ const MoreProjects = ({ className }: { className?: string }) => {
               A collection of additional interfaces and project highlights.
             </p>
           </div>
-        </Reveal>
+        </Reveal> */}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
           {gallery.map((item, index) => (

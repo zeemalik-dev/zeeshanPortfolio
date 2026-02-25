@@ -16,7 +16,7 @@ export default function Home() {
     <main className="overflow-hidden">
       <Hero className={sectionPadding} />
       <About className={sectionPadding} />
-      <Projects className={sectionPadding} />
+      {/* <Projects className={sectionPadding} /> */}
       <MoreProjects className={sectionPadding} />
       <Skills className={sectionPadding} />
       <Education className={sectionPadding} />

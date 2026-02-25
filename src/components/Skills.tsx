@@ -4,15 +4,15 @@ import { Laptop } from 'lucide-react';
 import { skillsData } from '@/data/skills';
 import Reveal from './Reveal';
 
-const Skills = () => {
+const Skills = ({ className }: { className?: string }) => {
   return (
     <section
       id="skills"
-      className="w-full min-h-[70vh] relative bg-gradient-to-br from-emerald-600 to-primary flex items-center justify-center py-20 overflow-hidden"
+      className={`w-full min-h-[70vh] relative bg-gradient-to-br from-emerald-600 to-primary flex items-center justify-center overflow-hidden ${className || ''}`}
     >
       <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl relative z-10">
         {/* HEADING */}
-        <Reveal options={{ origin: 'top', distance: '40px' }}>
+        <Reveal options={{ origin: 'top', distance: '20px' }}>
           <div className="text-center mb-16 space-y-4">
             <h2 className="text-3xl md:text-5xl font-extrabold text-white inline-flex items-center gap-3 justify-center drop-shadow-md">
               <Laptop className="w-8 h-8 md:w-10 md:h-10 text-emerald-300" />
@@ -31,7 +31,7 @@ const Skills = () => {
             <Reveal
               width='fit-content'
               key={index}
-              options={{ interval: 30, origin: 'bottom', distance: '20px' }}
+              options={{ interval: 30, origin: 'bottom', distance: '10px' }}
             >
               <div
                 className="

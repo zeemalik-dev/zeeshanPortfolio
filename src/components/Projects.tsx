@@ -12,7 +12,7 @@ import LaptopCard from '@/components/LaptopCard';
 type TechType = 'flutter' | 'flutterflow';
 type PlatformType = 'mobile' | 'web' | 'desktop';
 
-const Projects = () => {
+const Projects = ({ className }: { className?: string }) => {
   const [activeTab, setActiveTab] = useState<TechType>('flutter');
   const [activeSubTab, setActiveSubTab] = useState<PlatformType>('mobile');
 
@@ -37,9 +37,9 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="py-20 lg:py-28 min-h-screen bg-gradient-to-b from-secondary/30 to-background overflow-hidden"
+      className={`min-h-screen bg-gradient-to-b from-secondary/30 to-background overflow-hidden ${className || ''}`}
     >
-      <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
+      <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
 
         {/* HEADING */}
         <Reveal options={{ origin: 'top', distance: '40px' }}>
@@ -54,50 +54,53 @@ const Projects = () => {
           </div>
         </Reveal>
 
-        {/* MAIN TABS (Technology) */}
         <Tabs
           value={activeTab}
           onValueChange={handleTabChange}
           className="w-full flex flex-col items-center"
         >
-          <Reveal options={{ origin: 'top', delay: 200 }}>
-            <TabsList className="mb-8 bg-secondary/50 p-1.5 rounded-full border border-border h-auto gap-2">
+          {/* MAIN AND SUB TABS CONTAINER */}
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mb-12 w-full">
+
+            {/* MAIN TABS (Technology) */}
+            {/* <Reveal options={{ origin: 'top', delay: 200 }}> */}
+            <TabsList className="bg-secondary/30 p-2 rounded-full border border-primary/20 shadow-inner h-auto gap-2">
               <TabsTrigger
                 value="flutter"
                 className="
-                  px-8 py-3 rounded-full text-base font-medium transition-all
-                  data-[state=active]:bg-primary data-[state=active]:text-primary-foreground 
-                  data-[state=active]:shadow-lg data-[state=active]:shadow-primary/25
-                  text-muted-foreground hover:text-foreground
-                "
+                    px-6 lg:px-8 py-2.5 rounded-full text-sm lg:text-base font-semibold transition-all duration-300
+                    data-[state=active]:bg-primary data-[state=active]:text-primary-foreground 
+                    data-[state=active]:shadow-lg data-[state=active]:shadow-primary/30 data-[state=active]:scale-105
+                    text-muted-foreground hover:text-foreground hover:bg-secondary/60
+                  "
               >
                 Flutter
               </TabsTrigger>
               <TabsTrigger
                 value="flutterflow"
                 className="
-                  px-8 py-3 rounded-full text-base font-medium transition-all
-                  data-[state=active]:bg-primary data-[state=active]:text-primary-foreground 
-                  data-[state=active]:shadow-lg data-[state=active]:shadow-primary/25
-                  text-muted-foreground hover:text-foreground
-                "
+                    px-6 lg:px-8 py-2.5 rounded-full text-sm lg:text-base font-semibold transition-all duration-300
+                    data-[state=active]:bg-primary data-[state=active]:text-primary-foreground 
+                    data-[state=active]:shadow-lg data-[state=active]:shadow-primary/30 data-[state=active]:scale-105
+                    text-muted-foreground hover:text-foreground hover:bg-secondary/60
+                  "
               >
                 FlutterFlow
               </TabsTrigger>
             </TabsList>
-          </Reveal>
+            {/* </Reveal> */}
 
-          {/* SUB TABS (Platform) - Only show if there are platforms enabled */}
-          {availablePlatforms.length > 0 && (
-            <Reveal options={{ origin: 'top', delay: 300 }}>
-              <div className="flex bg-secondary/30 p-1 rounded-xl mb-12 gap-1">
+            {/* SUB TABS (Platform) - Only show if there are MULTIPLE platforms available */}
+            {availablePlatforms.length > 1 && (
+              // <Reveal options={{ origin: 'top', delay: 300 }}>
+              <div className="flex bg-secondary/20 p-1.5 rounded-full gap-2 border border-border shadow-sm">
                 {/* Mobile Tab */}
                 {projectsConfig[activeTab].mobile && (
                   <button
                     onClick={() => setActiveSubTab('mobile')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeSubTab === 'mobile'
-                        ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                    className={`flex items-center justify-center gap-2 px-5 py-2 rounded-full text-xs lg:text-sm font-semibold transition-all duration-300 ${activeSubTab === 'mobile'
+                      ? 'bg-primary/90 text-primary-foreground shadow-md shadow-primary/20 scale-[1.02]'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/80'
                       }`}
                   >
                     <Smartphone size={16} />
@@ -109,9 +112,9 @@ const Projects = () => {
                 {projectsConfig[activeTab].web && (
                   <button
                     onClick={() => setActiveSubTab('web')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeSubTab === 'web'
-                        ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                    className={`flex items-center justify-center gap-2 px-5 py-2 rounded-full text-xs lg:text-sm font-semibold transition-all duration-300 ${activeSubTab === 'web'
+                      ? 'bg-primary/90 text-primary-foreground shadow-md shadow-primary/20 scale-[1.02]'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/80'
                       }`}
                   >
                     <LayoutTemplate size={16} />
@@ -123,9 +126,9 @@ const Projects = () => {
                 {projectsConfig[activeTab].desktop && (
                   <button
                     onClick={() => setActiveSubTab('desktop')}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeSubTab === 'desktop'
-                        ? 'bg-background text-foreground shadow-sm ring-1 ring-border'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                    className={`flex items-center justify-center gap-2 px-5 py-2 rounded-full text-xs lg:text-sm font-semibold transition-all duration-300 ${activeSubTab === 'desktop'
+                      ? 'bg-primary/90 text-primary-foreground shadow-md shadow-primary/20 scale-[1.02]'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/80'
                       }`}
                   >
                     <Monitor size={16} />
@@ -133,16 +136,17 @@ const Projects = () => {
                   </button>
                 )}
               </div>
-            </Reveal>
-          )}
+              // </Reveal>
+            )}
+          </div>
 
           {/* CONTENT GRID */}
           <div className="w-full">
             {currentProjects && currentProjects.length > 0 ? (
               <div
                 className={`grid gap-12 lg:gap-16 justify-items-center ${activeSubTab === 'mobile'
-                    ? 'grid-cols-1 lg:grid-cols-2 xl:grid-cols-3' // Mobile: up to 3 cols
-                    : 'grid-cols-1 lg:grid-cols-2 max-w-5xl mx-auto' // Desktop/Web: Max 2 cols (2x2)
+                  ? 'grid-cols-1 lg:grid-cols-2 xl:grid-cols-3' // Mobile: up to 3 cols
+                  : 'grid-cols-1 lg:grid-cols-2 max-w-5xl mx-auto' // Desktop/Web: Max 2 cols (2x2)
                   }`}
               >
                 {currentProjects.map((project, index) => (
@@ -160,7 +164,7 @@ const Projects = () => {
               </div>
             ) : (
               // EMPTY STATE
-              <Reveal options={{ origin: 'bottom', distance: '30px' }}>
+              <Reveal options={{ origin: 'bottom', distance: '10px' }}>
                 <div className="flex flex-col items-center justify-center min-h-[400px] text-center space-y-6 p-10 border-2 border-dashed border-border rounded-3xl bg-secondary/10 w-full max-w-2xl mx-auto">
                   <div className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center text-muted-foreground">
                     <Code size={40} />
@@ -178,7 +182,7 @@ const Projects = () => {
 
         </Tabs>
       </div>
-    </section>
+    </section >
   );
 };
 

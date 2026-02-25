@@ -5,14 +5,14 @@ import { GraduationCap, Calendar } from 'lucide-react';
 import { educationData } from '@/data/education';
 import Reveal from './Reveal';
 
-const Education = () => {
+const Education = ({ className }: { className?: string }) => {
   return (
-    <section id="education" className="py-20 lg:py-28 bg-background relative overflow-hidden">
+    <section id="education" className={`bg-background relative overflow-hidden ${className || ''}`}>
       <div className="container mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
 
         {/* HEADING */}
-        <Reveal options={{ origin: 'top', distance: '40px' }}>
-          <div className="text-center mb-16 space-y-4">
+        <Reveal options={{ origin: 'top', distance: '20px' }}>
+          <div className="text-center mb-12 space-y-4">
             <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
               <GraduationCap className="w-8 h-8 md:w-12 md:h-12 text-primary" />
               My <span className="text-primary">Education</span>

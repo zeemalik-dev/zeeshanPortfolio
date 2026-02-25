@@ -6,7 +6,7 @@ import { Headset, User, Mail, Phone, MessageSquare, Send, CheckCircle2, AlertCir
 import { Button } from '@/components/ui/button'; // Ensure this path is correct
 import Reveal from './Reveal';
 
-const Contact = () => {
+const Contact = ({ className }: { className?: string }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -46,12 +46,12 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-background relative overflow-hidden">
+    <section id="contact" className={`bg-background relative overflow-hidden ${className || ''}`}>
       <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-6xl">
 
         {/* HEADING */}
-        <Reveal options={{ origin: 'top', distance: '40px' }}>
-          <div className="text-center mb-16 space-y-4">
+        <Reveal options={{ origin: 'top', distance: '20px' }}>
+          <div className="text-center mb-12 space-y-4">
             <h2 className="text-3xl md:text-5xl font-extrabold text-foreground inline-flex items-center gap-3 justify-center">
               <Headset className="w-8 h-8 md:w-12 md:h-12 text-primary" />
               Get In <span className="text-primary">Touch</span>

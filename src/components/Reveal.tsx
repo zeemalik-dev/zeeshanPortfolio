@@ -16,6 +16,7 @@ type RevealProps = {
     interval?: number;
     scale?: number;
     viewFactor?: number;
+    reset?: boolean;
   };
 };
 

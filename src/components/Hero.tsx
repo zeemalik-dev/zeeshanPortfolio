@@ -8,7 +8,7 @@ import Socials from "./Socials";
 import { Button } from "./ui/button";
 import Reveal from "./Reveal"; // Import the Reveal wrapper
 
-export default function HeroSection() {
+export default function HeroSection({ className }: { className?: string }) {
   const typedEl = useRef<HTMLSpanElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +49,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-[calc(100vh-100px)] flex items-center justify-center overflow-hidden py-12 lg:py-0 pt-20 lg:!pt-16">
+    <section id="home" className={`relative min-h-[calc(100vh-100px)] flex items-center justify-center overflow-hidden pt-20 lg:!pt-16 ${className || ''}`}>
 
       <div className="mx-auto px-6 sm:px-10 lg:px-12 w-full max-w-7xl">
         <div className="w-full flex items-center justify-between lg:flex-row flex-col">
@@ -60,9 +60,9 @@ export default function HeroSection() {
             {/* 1. Headings: Reveal from Top */}
             <Reveal options={{ origin: 'top', delay: 200, duration: 1000 }}>
               <div className="space-y-2">
-                <h2 className="text-2xl md:text-3xl font-medium text-foreground">
+                <p className="text-2xl md:text-3xl font-medium text-foreground">
                   Hi There, I'm
-                </h2>
+                </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight">
                   <span className="bg-gradient-to-r from-primary via-indigo-500 to-blue-500 bg-clip-text text-transparent">
                     Muhammad
@@ -110,7 +110,7 @@ export default function HeroSection() {
           {/* RIGHT CONTENT (Image) */}
           <div className="flex justify-center order-1 lg:order-2 mb-8 lg:mb-0 relative z-10">
             {/* Image: Reveal from Right (or Zoom in) */}
-            <Reveal options={{ origin: 'right', distance: '100px', duration: 1200, delay: 400 }}>
+            <Reveal options={{ origin: 'right', distance: '30px', duration: 1200, delay: 400 }}>
               {/* Tilt Wrapper inside the Reveal Wrapper ensures no conflict between animations */}
               <div
                 ref={tiltRef}

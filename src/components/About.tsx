@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { User, ChevronRight, Mail, MapPin } from 'lucide-react';
 import Reveal from './Reveal';
 
-const About = () => {
+const About = ({ className }: { className?: string }) => {
   const tiltRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,12 +24,12 @@ const About = () => {
   }, []);
 
   return (
-    <section id="about" className="relative flex items-center justify-center overflow-hidden py-6 md:py-12 lg:py-24 bg-secondary/20">
+    <section id="about" className={`relative flex items-center justify-center overflow-hidden bg-secondary/20 ${className || ''}`}>
       <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
 
         {/* HEADING */}
-        <Reveal options={{ origin: 'top', distance: '40px' }}>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-8 md:mb-12 lg:mb-16 text-foreground flex items-center justify-center gap-3">
+        <Reveal options={{ origin: 'top', distance: '20px' }}>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-8 md:mb-10 lg:mb-12 text-foreground flex items-center justify-center gap-3">
             <User className="w-8 h-8 md:w-12 md:h-12 text-foreground" />
             About <span className="text-primary">Me</span>
           </h2>

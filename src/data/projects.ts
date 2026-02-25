@@ -2,13 +2,13 @@
 export const projectsConfig = {
   flutter: {
     mobile: true,
-    web: true,
-    desktop: true,
+    web: false,
+    desktop: false,
   },
   flutterflow: {
     mobile: true,
-    web: true,
-    desktop: true,
+    web: false,
+    desktop: false,
   }
 };
 

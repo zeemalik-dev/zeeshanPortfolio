@@ -7,7 +7,7 @@ import Reveal from '@/components/Reveal';
 const gallery = [
   {
     image: "https://drive.google.com/uc?export=view&id=1XCkNyZ7aB2zREntvfn98E3WhJVjAKopZ",
-    title: "Actimus App",
+    title: "Barkat TV App",
     description: "A robust mobile application for tracking and managing operational tasks with real-time syncing and offline capabilities.",
     tags: ["Flutter", "Provider", "Firebase Auth", "Cloud Firestore"],
     liveLink: "https://play.google.com/store/apps/details?id=com.actimus&pcampaignid=web_share",
@@ -15,7 +15,7 @@ const gallery = [
   },
   {
     image: "https://drive.google.com/uc?export=view&id=1DNK63aJPqahiJ4TUMo1UD4-I1PoKkiuH",
-    title: "Barkat TV App",
+    title: "Actimus App",
     description: "A video streaming app built with a fluid UI, integrated with advanced video players and live stream APIs.",
     tags: ["Flutter", "Video Player", "REST API", "Dio"],
     liveLink: "https://play.google.com/store/apps/details?id=com.barkattv&pcampaignid=web_share",

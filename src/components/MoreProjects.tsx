@@ -175,7 +175,7 @@ const MoreProjects = ({ className }: { className?: string }) => {
                       <span key={tag} className="text-xs font-semibold px-3 py-1 bg-primary/10 text-primary rounded-full border border-primary/20">{tag}</span>
                     ))}
                   </div>
-                  <div className="flex gap-4 mt-auto">
+                  {/* <div className="flex gap-4 mt-auto">
                     <a href={item.liveLink} target="_blank" rel="noopener noreferrer" className="flex-1">
                       <button className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 w-full bg-primary hover:bg-primary/80 text-primary-foreground font-bold rounded-lg group-hover:shadow-[0_0_15px_rgba(var(--primary),0.3)] transition-all">
                         <ExternalLink className="mr-2 h-4 w-4" aria-hidden="true" /> Live
@@ -186,7 +186,7 @@ const MoreProjects = ({ className }: { className?: string }) => {
                         <Github className="mr-2 h-4 w-4" aria-hidden="true" /> Code
                       </button>
                     </a>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </Reveal>

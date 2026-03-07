@@ -49,9 +49,9 @@ export default function HeroSection({ className }: { className?: string }) {
   }, []);
 
   return (
-    <section id="home" className={`relative min-h-[calc(100vh-100px)] flex items-center justify-center overflow-hidden pt-20 lg:!pt-16 ${className || ''}`}>
+    <section id="home" className={`relative min-h-[calc(100vh-120px)] flex items-center justify-center overflow-hidden pt-28 lg:!pt-20 ${className || ''}`}>
 
-      <div className="mx-auto px-6 sm:px-10 lg:px-12 w-full max-w-7xl">
+      <div className="mx-auto px-6 sm:px-10 lg:px-12 md:py-10 w-full max-w-7xl">
         <div className="w-full flex items-center justify-between lg:flex-row flex-col">
 
           {/* LEFT CONTENT (Text) */}

@@ -1,128 +1,175 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { User, ChevronRight, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, Briefcase, FileText, Globe, MapPin } from 'lucide-react';
+import { collaborationPrinciples, siteConfig } from '@/data/site';
+import { experienceTimeline } from '@/data/experience';
 import Reveal from './Reveal';
 
-const About = ({ className }: { className?: string }) => {
-  const tiltRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const tiltNode = tiltRef.current;
-    if (tiltNode) {
-      import('vanilla-tilt').then((VanillaTilt) => {
-        VanillaTilt.default.init(tiltNode, {
-          max: 12,
-          speed: 400,
-          glare: true,
-          'max-glare': 0.3,
-          scale: 1.02,
-        });
-      });
-    }
-  }, []);
-
+export default function About() {
   return (
-    <section id="about" className={`relative flex items-center justify-center overflow-hidden bg-secondary/20 ${className || ''}`}>
-      <div className="mx-auto px-6 sm:px-10 lg:px-12 max-w-7xl">
-
-        {/* HEADING */}
-        <Reveal options={{ origin: 'top', distance: '20px' }}>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-8 md:mb-10 lg:mb-12 text-foreground flex items-center justify-center gap-3">
-            <User className="w-8 h-8 md:w-12 md:h-12 text-foreground" />
-            About <span className="text-primary">Me</span>
-          </h2>
-        </Reveal>
-
-        {/* CONTENT WRAPPER */}
-        <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-12 lg:gap-20">
-
-          {/* LEFT: IMAGE */}
-          {/* We keep this at 5/12 (approx 41%) so the flex-1 content takes the remaining space */}
-          <Reveal
-            options={{ origin: 'left', duration: 1000 }}
-            className="w-full lg:!w-fit flex justify-center"
-          >
-            <div ref={tiltRef} className="relative cursor-pointer group">
-              <div className="relative w-[260px] sm:w-[300px] lg:w-[360px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-primary/20 bg-background">
-                <Image
-                  draggable="false"
-                  className="object-cover object-top transition-all duration-500 ease-out filter grayscale group-hover:grayscale-0 group-hover:scale-110"
-                  src="/assets/images/profileImage.jpg"
-                  alt="Muhammad Zeeshan Aslam"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 500px"
-                  priority={false}
-                />
-                <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+    <section
+      id="about"
+      className="relative border-b border-[#263248] bg-[#101A33]/25 py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        {/* Top Editorial Story */}
+        <Reveal>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            {/* Portrait & Identity Card */}
+            <div className="min-w-0 lg:col-span-4">
+              <div className="overflow-hidden rounded-2xl border border-[#263248] bg-[#151B27]">
+                <div className="relative aspect-[4/4.6] w-full bg-[#101A33]">
+                  <Image
+                    src={siteConfig.portraitPath}
+                    alt="Zeeshan Malik portrait"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 360px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="p-5 space-y-3 border-t border-[#263248]">
+                  <div>
+                    <h3 className="text-lg font-bold text-[#F5F7FA]">{siteConfig.brandName}</h3>
+                    <p className="text-xs text-[#A4ADBD]">
+                      Formal Resume Name: {siteConfig.legalName}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 text-xs text-[#A4ADBD]">
+                    <p className="flex items-center gap-2">
+                      <Briefcase className="h-3.5 w-3.5 text-[#7DA7FF]" aria-hidden="true" />
+                      {siteConfig.companyRole}
+                    </p>
+                    <p className="flex items-center gap-2">
+                      <MapPin className="h-3.5 w-3.5 text-[#7DA7FF]" aria-hidden="true" />
+                      Lahore, Pakistan · Remote Worldwide
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <a
+                      href={siteConfig.resumePath}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#263248] bg-[#0B0E14] px-3 py-2 text-xs font-semibold text-[#F5F7FA] hover:border-[#245BDB] transition-colors"
+                    >
+                      <FileText className="h-3.5 w-3.5 text-[#7DA7FF]" aria-hidden="true" />
+                      Formal Resume
+                    </a>
+                    <a
+                      href={siteConfig.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#263248] bg-[#0B0E14] px-3 py-2 text-xs font-semibold text-[#F5F7FA] hover:border-[#245BDB] transition-colors"
+                    >
+                      <Globe className="h-3.5 w-3.5 text-[#7DA7FF]" aria-hidden="true" />
+                      DivineeSoft
+                      <ArrowUpRight className="h-3 w-3 text-[#7DA7FF]" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
-          </Reveal>
 
-          {/* RIGHT: TEXT CONTENT */}
-          {/* CHANGED: Used 'lg:flex-1' to take up all remaining space naturally */}
-          <div className="w-full lg:flex-1 space-y-8 text-center lg:text-left">
-
-            <Reveal options={{ origin: 'right', delay: 200 }}>
-              <div className="space-y-2">
-                <h3 className="text-xl md:text-4xl font-bold text-foreground tracking-tight">
-                  I'm Muhammad Zeeshan Aslam
-                </h3>
-                <div className="text-lg md:text-xl font-semibold text-primary">
-                  Mobile Application Developer
+            {/* Bio + Working Principles */}
+            <div className="min-w-0 lg:col-span-8 space-y-8">
+              <div className="space-y-4">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#7DA7FF]">
+                  About &amp; Leadership
+                </p>
+                <h2 className="text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
+                  An Engineering Partner Who Understands Both Product Strategy and Production Code
+                </h2>
+                <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#A4ADBD]">
+                  <p>
+                    I&apos;m <strong className="text-[#F5F7FA]">Zeeshan Malik</strong>, a Senior
+                    Mobile &amp; Full-Stack Product Engineer with{' '}
+                    <strong className="text-[#F5F7FA]">
+                      5+ years of hands-on product engineering experience
+                    </strong>{' '}
+                    and <strong className="text-[#F5F7FA]">7+ years in the software industry</strong>.
+                    I also founded{' '}
+                    <a
+                      href={siteConfig.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#7DA7FF] underline underline-offset-4 hover:text-[#F5F7FA]"
+                    >
+                      DivineeSoft Technologies
+                    </a>
+                    , where we build mobile applications, SaaS platforms, and AI-assisted systems
+                    for clients across the US, UK, Europe, and the Middle East.
+                  </p>
+                  <p>
+                    Across agency tech-lead roles and direct founder engagements, I have seen why
+                    digital products fail: teams treat mobile UI, web dashboards, APIs, and store
+                    deployment as separate tasks. My philosophy is straightforward—one coherent
+                    architecture, transparent weekly staging builds, and pragmatic scope decisions
+                    that get reliable software into real users&apos; hands.
+                  </p>
                 </div>
               </div>
-            </Reveal>
 
-            <Reveal options={{ origin: 'right', delay: 400 }}>
-              <p className="text-base text-muted-foreground font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                I am a Mobile Application Developer based in Lahore, Pakistan. I am very passionate about improving my coding
-                skills & developing applications & websites. I build Mobile Apps and Websites using <span className="text-foreground font-bold underline decoration-primary underline-offset-4">Flutter</span> and <span className="text-foreground font-bold underline decoration-primary underline-offset-4">MERN Stack</span>.
-                Working for myself to improve my skills. Love to build Full-Stack clones.
+              {/* Working Relationship Principles */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7DA7FF] mb-4">
+                  How Working Together Works
+                </p>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {collaborationPrinciples.map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-xl border border-[#263248] bg-[#151B27] p-5"
+                    >
+                      <h3 className="text-base font-semibold text-[#F5F7FA]">{item.title}</h3>
+                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#A4ADBD]">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Verified Experience & Leadership History */}
+        <div className="mt-14 border-t border-[#263248] pt-12">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-8">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#7DA7FF]">
+                Career Track Record
               </p>
-            </Reveal>
+              <h3 className="mt-1 text-2xl font-bold text-[#F5F7FA]">
+                Leadership, Agency &amp; Consulting History
+              </h3>
+            </div>
+            <p className="text-xs text-[#A4ADBD]">
+              Verified roles across DivineeSoft Technologies, engineering teams, and global clients
+            </p>
+          </div>
 
-            {/* CONTACT DETAILS */}
-            <Reveal options={{ origin: 'bottom', delay: 600 }}>
-              <div className="flex flex-col gap-4 mt-4 items-center lg:items-start">
-                <div className="flex items-center gap-3 text-sm md:text-base text-muted-foreground group">
-                  <span className="font-bold text-primary flex items-center gap-2 p-2 bg-primary/10 rounded-full group-hover:bg-primary group-hover:text-white transition-colors">
-                    <Mail size={18} />
-                  </span>
-                  <a href="mailto:zeemalik0110@gmail.com" className="hover:text-primary transition-colors">
-                    zeemalik0110@gmail.com
-                  </a>
-                </div>
-
-                <div className="flex items-center gap-3 text-sm md:text-base text-muted-foreground group">
-                  <span className="font-bold text-primary flex items-center gap-2 p-2 bg-primary/10 rounded-full group-hover:bg-primary group-hover:text-white transition-colors">
-                    <MapPin size={18} />
-                  </span>
-                  <span>Lahore, Pakistan</span>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {experienceTimeline.map((exp) => (
+              <div
+                key={`${exp.company}-${exp.role}`}
+                className="rounded-xl border border-[#263248] bg-[#151B27] p-5 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-md border border-[#263248] bg-[#0B0E14] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#7DA7FF]">
+                      {exp.type}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#A4ADBD]">{exp.period}</span>
+                  </div>
+                  <h4 className="mt-3 text-base font-bold text-[#F5F7FA]">{exp.role}</h4>
+                  <p className="text-sm font-medium text-[#7DA7FF]">{exp.company}</p>
+                  <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#A4ADBD]">
+                    {exp.summary}
+                  </p>
                 </div>
               </div>
-            </Reveal>
-
-            {/* RESUME BUTTON */}
-            <Reveal options={{ origin: 'bottom', delay: 800 }}>
-              <div className="mt-8">
-                <a
-                  href="/assets/resume_muhammad_zeeshan_aslam.pdf"
-                  target="_blank"
-                  className="group inline-flex items-center gap-3 px-4 py-3 bg-primary text-primary-foreground text-sm font-bold rounded-lg shadow-lg shadow-primary/30 transition-all duration-300 hover:bg-primary/90 hover:-translate-y-1 hover:shadow-primary/50"
-                >
-                  <span>Resume</span>
-                  <ChevronRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-              </div>
-            </Reveal>
-
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

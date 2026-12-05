@@ -1,58 +1,58 @@
-export const experienceData = [
+export interface ExperienceEntry {
+  company: string;
+  role: string;
+  period: string;
+  type: 'Leadership' | 'Engineering' | 'Consulting';
+  summary: string;
+}
+
+export const experienceTimeline: ExperienceEntry[] = [
   {
-    company: 'Kwork',
-    role: 'Full Stack Engineer | Mobile Apps',
-    period: '2025 - Present',
-    logo: '/assets/images/companies/kwork.png',
-    position: 'right',
+    company: 'DivineeSoft Technologies',
+    role: 'Founder & Product Engineering Lead',
+    period: 'Ongoing',
+    type: 'Leadership',
+    summary:
+      'Leading product strategy, architecture, and cross-platform delivery across flagship platforms (BarberzHub, BarberzLink) and client builds spanning mobile, SaaS, and AI workflows.',
   },
   {
     company: 'Sovanza',
-    role: 'FlutterFlow Developer',
-    period: 'Feb 2025 - Present',
-    logo: '/assets/images/companies/sovanza.png',
-    position: 'left',
+    role: 'FlutterFlow & Product Integration Engineer',
+    period: 'Feb 2025 – Present',
+    type: 'Engineering',
+    summary:
+      'Delivered location-aware mobile products (Guider, DSCVR), multi-vendor WooCommerce/Dokan commerce apps (Seria / Seria Pro), and Vapi voice AI dispatch automation.',
   },
   {
-    company: 'Upwork',
-    role: 'Flutter & FlutterFlow Developer',
-    period: '2022 - Present',
-    logo: '/assets/images/companies/upwork.png',
-    position: 'right',
+    company: 'Web Vista Company',
+    role: 'Flutter Developer & Team Tech Lead',
+    period: 'Sep 2024 – Oct 2025',
+    type: 'Engineering',
+    summary:
+      'Led mobile engineering teams across real-time social networking, fitness tracking, custom reminder tools, and rapid Emergency SOS mobile applications.',
   },
   {
-    company: 'Fiverr',
-    role: 'Data Entry Specialist | Flutter Developer',
-    period: '2021 - Present',
-    logo: '/assets/images/companies/fiverr.png',
-    position: 'left',
+    company: "Devsinn's Technologies",
+    role: 'Flutter & FlutterFlow Mobile Developer',
+    period: 'Dec 2022 – Feb 2025',
+    type: 'Engineering',
+    summary:
+      'Progressed from part-time Flutter engineer to leading FlutterFlow/AI builds including SendSorta (parent-child app with AI insights), WeTeach, and United Proposal.',
   },
   {
-    company: 'WEB VISTA COMPANY',
-    role: 'Flutter Developer | Team Tech Lead',
-    period: 'Sep 2024 - Oct 2025',
-    logo: '/assets/images/companies/webvista.png',
-    position: 'right',
+    company: 'Files Technology & Files Studio Pvt Ltd',
+    role: 'iOS & Flutter Integration Developer',
+    period: 'Mar 2024 – Jul 2024',
+    type: 'Engineering',
+    summary:
+      'Integrated third-party and Rapid APIs into interactive mobile products, partnering across teams on code reviews and iOS build pipelines.',
   },
   {
-    company: "DEVSINN'S TECHNOLOGIES",
-    role: 'FlutterFlow Developer',
-    period: 'Sep 2024 - Feb 2025',
-    logo: '/assets/images/companies/devsinn.png',
-    position: 'left',
-  },
-  {
-    company: 'FILES TECHNOLOGY & FILES STUDIO PVT LTD',
-    role: 'iOS Developer',
-    period: 'Mar 2024 - Jul 2024',
-    logo: '/assets/images/companies/filesStudio.png',
-    position: 'right',
-  },
-  {
-    company: "DEVSINN'S TECHNOLOGIES",
-    role: 'Flutter Developer / Mobile App Developer',
-    period: 'Dec 2022 - Aug 2024',
-    logo: '/assets/images/companies/devsinn.png',
-    position: 'left',
+    company: 'Independent Global Consulting (Upwork · Fiverr · Kwork)',
+    role: 'Senior Mobile & Full-Stack Consultant',
+    period: '2021 – Present',
+    type: 'Consulting',
+    summary:
+      'Partnering directly with founders and agencies across the US, UK, Europe, and Middle East on MVPs, API integrations, App Store/Play Store releases, and SaaS builds.',
   },
 ];

@@ -1,107 +1,97 @@
-'use client';
-
-import { Mail, MapPin, Phone, ChevronRight, Heart } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { siteConfig } from '@/data/site';
 import Socials from './Socials';
 
-const Footer = () => {
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-muted/30 border-t border-border mt-20 pt-16 pb-8">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-
-        {/* TOP SECTION: Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
-
-          {/* COLUMN 1: Brand & Intro */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              MD Zeeshan's Portfolio
-            </h3>
-            <p className="text-muted-foreground leading-relaxed max-w-sm">
-              Thanks for stopping by! I'm dedicated to building seamless web experiences.
-              Let's build something amazing together.
+    <footer className="border-t border-[#263248] bg-[#0B0E14] py-12 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          {/* Brand */}
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#263248] bg-[#101A33] font-mono text-xs font-semibold text-[#7DA7FF]">
+                ZM
+              </span>
+              <div>
+                <p className="text-base font-bold text-[#F5F7FA]">{siteConfig.brandName}</p>
+                <p className="text-xs text-[#A4ADBD]">{siteConfig.primaryRole}</p>
+              </div>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-[#A4ADBD]">
+              Partnering with founders and businesses to design, engineer, and launch
+              production-ready mobile apps, SaaS platforms, and AI-enabled systems.
             </p>
-            <div className="pt-2 font-medium text-foreground">
-              Keep Growing 🚀
+            <div className="pt-1">
+              <Socials />
             </div>
           </div>
 
-          {/* COLUMN 2: Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold text-foreground mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              {['home', 'about', 'skills', 'education', 'experience'].map((link) => (
-                <li key={link}>
+          {/* Navigation */}
+          <div className="md:col-span-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7DA7FF]">
+              Navigation
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { label: 'Selected Case Studies', href: '#work' },
+                { label: 'Industry Explorer', href: '#industries' },
+                { label: 'Product Ecosystem', href: '#ecosystem' },
+                { label: 'Development Process', href: '#process' },
+                { label: 'About & Leadership', href: '#about' },
+                { label: 'Start a Project', href: '#contact' },
+              ].map((link) => (
+                <li key={link.href}>
                   <a
-                    href={`#${link}`}
-                    className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
+                    href={link.href}
+                    className="text-[#A4ADBD] hover:text-[#F5F7FA] transition-colors"
                   >
-                    <ChevronRight size={16} className="text-primary/50 group-hover:translate-x-1 transition-transform" />
-                    <span className="capitalize">{link}</span>
+                    {link.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* COLUMN 3: Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold text-foreground mb-6">Contact Info</h3>
-            {/* Semantic <address> tag helps SEO understand this is contact data */}
-            <address className="not-italic space-y-4">
+          {/* Contact & Company */}
+          <div className="md:col-span-4 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7DA7FF]">
+              Contact &amp; Practice
+            </p>
+            <div className="mt-4 space-y-3 text-sm text-[#A4ADBD]">
               <a
-                href="tel:+923097325208"
-                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors"
+                href={`mailto:${siteConfig.email}`}
+                className="flex items-center gap-2.5 hover:text-[#F5F7FA] transition-colors"
               >
-                <div className="p-2 bg-primary/10 rounded-full text-primary">
-                  <Phone size={18} />
-                </div>
-                +92 309 732 5208
+                <Mail className="h-4 w-4 text-[#7DA7FF]" aria-hidden="true" />
+                {siteConfig.email}
               </a>
-
+              <p className="flex items-center gap-2.5">
+                <MapPin className="h-4 w-4 text-[#7DA7FF]" aria-hidden="true" />
+                {siteConfig.location}
+              </p>
               <a
-                href="mailto:zeemalik0110@gmail.com"
-                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors"
+                href={siteConfig.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#7DA7FF] hover:text-[#F5F7FA] transition-colors"
               >
-                <div className="p-2 bg-primary/10 rounded-full text-primary">
-                  <Mail size={18} />
-                </div>
-                zeemalik0110@gmail.com
+                DivineeSoft Technologies
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <div className="p-2 bg-primary/10 rounded-full text-primary">
-                  <MapPin size={18} />
-                </div>
-                Lahore, Pakistan
-              </div>
-            </address>
-
-            <div className="mt-6">
-              <Socials />
             </div>
           </div>
         </div>
 
-        {/* BOTTOM BAR: Copyright & Credits */}
-        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Muhammad Zeeshan Aslam. All rights reserved.</p>
-
-          <p className="flex items-center gap-1.5">
-            Designed and Developed with <Heart size={14} className="text-red-500 fill-red-500 animate-pulse" /> by
-            <a
-              href="https://marslanmustafa.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Muhammad Arslan - Full Stack Web Developer & UI/UX Designer"
-              className="font-medium text-foreground hover:text-primary underline underline-offset-4 transition-colors"
-            >
-              Muhammad Arslan
-            </a>
+        <div className="mt-10 border-t border-[#263248] pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[#7C879C]">
+          <p>
+            © {currentYear} {siteConfig.brandName} ({siteConfig.legalName}). All rights reserved.
           </p>
+          <p>Built with Next.js, TypeScript &amp; Tailwind CSS</p>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

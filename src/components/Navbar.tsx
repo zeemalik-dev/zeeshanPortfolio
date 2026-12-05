@@ -2,160 +2,152 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import {
-  Menu,
-  X,
-  Home,
-  User,
-  Cpu,
-  GraduationCap,
-  Briefcase,
-  FolderGit2
-} from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { siteConfig } from '@/data/site';
 
-const Navbar = () => {
+export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const navItems = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'about', label: 'About', icon: User },
-    { id: 'skills', label: 'Skills', icon: Cpu },
-    { id: 'education', label: 'Education', icon: GraduationCap },
-    { id: 'experience', label: 'Experience', icon: Briefcase },
-    { id: 'projects', label: 'Projects', icon: FolderGit2 },
-  ];
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
-
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const sections = document.querySelectorAll('section');
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -35% 0px', // Active when element takes up middle portion of screen
-      threshold: 0.1
-    };
+    const ids = siteConfig.navLinks.map((item) => item.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          // Logic to determine if this is the "best" match
-          // We can check if it's covering the significant part of the screen
-          setActiveSection(entry.target.id);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
         }
-      });
-    };
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 }
+    );
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-    sections.forEach((section) => observer.observe(section));
-
+    elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isMenuOpen
-        ? 'bg-background/80 backdrop-blur-md shadow-sm border-b border-border'
-        : 'bg-transparent'
-        }`}
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
+        isScrolled || isMenuOpen
+          ? 'bg-[#0B0E14]/90 backdrop-blur-md border-b border-[#263248]'
+          : 'bg-[#0B0E14]/50 backdrop-blur-sm border-b border-transparent'
+      }`}
     >
-      {/* PADDING: px-6 (mobile), sm:px-10 (tablet), lg:px-12 (desktop) 
-      */}
-      <div className="w-full mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="flex justify-between items-center h-16 sm:h-20">
-
-          {/* LOGO */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="flex h-16 sm:h-18 items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity"
-            onClick={() => window.scrollTo(0, 0)}
+            onClick={closeMenu}
+            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] rounded-lg px-1 py-1"
           >
-            {/* Using primary color for the gradient effect */}
-            <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Muhammad
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#263248] bg-[#101A33] font-mono text-xs font-semibold tracking-wider text-[#7DA7FF] group-hover:border-[#0A4BF1] transition-colors">
+              ZM
             </span>
-            <span className="hidden sm:inline-block">Zeeshan Aslam</span>
-            <span className="sm:hidden">Z.A.</span>
+            <span className="flex flex-col">
+              <span className="text-sm sm:text-base font-semibold tracking-tight text-[#F5F7FA] leading-none">
+                {siteConfig.brandName}
+              </span>
+              <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] text-[#A4ADBD] mt-1">
+                Product Engineer
+              </span>
+            </span>
           </Link>
 
-          {/* DESKTOP NAVIGATION */}
-          <nav className="hidden lg:flex items-center gap-1.5">
-            {navItems.map((item) => {
-              const Icon = item.icon;
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
+            {siteConfig.navLinks.map((item) => {
               const isActive = activeSection === item.id;
-
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200
-                    ${isActive
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:text-primary hover:bg-accent'
-                    }`}
+                  href={item.href}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB] ${
+                    isActive
+                      ? 'bg-[#101A33] text-[#F5F7FA] border border-[#263248]'
+                      : 'text-[#A4ADBD] hover:text-[#F5F7FA] hover:bg-[#151B27]'
+                  }`}
                 >
-                  <Icon size={16} />
                   {item.label}
                 </a>
               );
             })}
           </nav>
 
-          {/* MOBILE MENU BUTTON */}
-          <button
-            onClick={toggleMenu}
-            className="lg:hidden p-2 -mr-2 rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
-            aria-label="Toggle Menu"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-3">
+            <a
+              href="#contact"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-lg bg-[#0A4BF1] px-4 py-2 text-sm font-semibold text-[#F5F7FA] hover:bg-[#245BDB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DA7FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E14]"
+            >
+              Book a Call
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#263248] bg-[#151B27] text-[#F5F7FA] hover:border-[#245BDB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#245BDB]"
+            >
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* MOBILE NAVIGATION DROPDOWN */}
-      <div
-        className={`lg:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-md border-b border-border shadow-lg transition-all duration-300 ease-in-out overflow-hidden ${isMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
-          }`}
-      >
-        {/* Mobile Padding matches top container (px-6) */}
-        <ul className="flex flex-col px-6 py-4 gap-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeSection === item.id;
-
-            return (
-              <li key={item.id}>
+      {/* Mobile Navigation Drawer */}
+      {isMenuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className="md:hidden border-t border-[#263248] bg-[#0B0E14]/98 backdrop-blur-lg px-4 pt-3 pb-6"
+        >
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5">
+            {siteConfig.navLinks.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
                 <a
-                  href={`#${item.id}`}
+                  key={item.id}
+                  href={item.href}
                   onClick={closeMenu}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg text-base font-medium transition-colors
-                    ${isActive
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-accent hover:text-foreground'
-                    }`}
+                  className={`flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#101A33] text-[#F5F7FA] border border-[#263248]'
+                      : 'text-[#A4ADBD] hover:bg-[#151B27] hover:text-[#F5F7FA]'
+                  }`}
                 >
-                  <Icon size={18} />
-                  {item.label}
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden="true" />
                 </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+              );
+            })}
+            <a
+              href="#contact"
+              onClick={closeMenu}
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0A4BF1] px-4 py-3.5 text-base font-semibold text-[#F5F7FA] hover:bg-[#245BDB] transition-colors"
+            >
+              Book a Call
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
-};
-
-export default Navbar;
+}

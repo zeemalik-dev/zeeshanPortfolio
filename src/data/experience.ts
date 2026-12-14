@@ -13,7 +13,7 @@ export const experienceTimeline: ExperienceEntry[] = [
     period: 'Ongoing',
     type: 'Leadership',
     summary:
-      'Leading product strategy, architecture, and cross-platform delivery across flagship platforms (BarberzHub, BarberzLink) and client builds spanning mobile, SaaS, and AI workflows.',
+      'Leading product strategy, architecture, and cross-platform delivery across flagship platforms (BarberzHub) and client builds spanning mobile, SaaS, and AI workflows.',
   },
   {
     company: 'Sovanza',

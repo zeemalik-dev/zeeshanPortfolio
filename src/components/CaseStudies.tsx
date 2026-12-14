@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Lock,
   Layers,
+  Star,
   X,
 } from 'lucide-react';
 import { caseStudiesData, type CaseStudy } from '@/data/caseStudies';
@@ -81,6 +82,222 @@ function ScreenshotCarousel({
   );
 }
 
+function LandscapeCarousel({
+  screenshots,
+  title,
+}: {
+  screenshots: string[];
+  title: string;
+}) {
+  const [idx, setIdx] = useState(0);
+
+  const prev = () => setIdx((p) => (p === 0 ? screenshots.length - 1 : p - 1));
+  const next = () => setIdx((p) => (p === screenshots.length - 1 ? 0 : p + 1));
+
+  return (
+    <div className="w-full flex flex-col items-center">
+      <div className="w-full overflow-hidden rounded-xl border border-[#263248] bg-[#151B27] shadow-2xl">
+        {/* Minimal browser chrome */}
+        <div className="flex items-center justify-between border-b border-[#263248] bg-[#101A33] px-3.5 py-2">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#263248]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#263248]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#263248]" />
+          </div>
+          <span className="font-mono text-[10px] text-[#A4ADBD] truncate max-w-[180px]">
+            {title}
+          </span>
+          <span className="font-mono text-[10px] text-[#7DA7FF]">
+            {idx + 1}/{screenshots.length}
+          </span>
+        </div>
+
+        <div className="relative w-full aspect-video bg-[#0B0E14]">
+          <Image
+            src={screenshots[idx]}
+            alt={`${title} showcase ${idx + 1}`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-contain"
+          />
+
+          {screenshots.length > 1 && (
+            <div className="absolute inset-x-2.5 top-1/2 z-20 flex -translate-y-1/2 justify-between">
+              <button
+                type="button"
+                onClick={prev}
+                aria-label={`Previous ${title} web screen`}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0B0E14]/80 text-white hover:bg-[#0A4BF1] transition-colors"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label={`Next ${title} web screen`}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0B0E14]/80 text-white hover:bg-[#0A4BF1] transition-colors"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {screenshots.length > 1 && (
+        <div className="mt-3 flex items-center gap-1.5">
+          {screenshots.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setIdx(i)}
+              aria-label={`View web screen ${i + 1} of ${title}`}
+              className={`h-1.5 rounded-full transition-all ${
+                i === idx ? 'w-5 bg-[#0A4BF1]' : 'w-1.5 bg-[#263248] hover:bg-[#7DA7FF]'
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PosterCarousel({
+  posters,
+  title,
+}: {
+  posters: string[];
+  title: string;
+}) {
+  const [idx, setIdx] = useState(0);
+
+  const prev = () => setIdx((p) => (p === 0 ? posters.length - 1 : p - 1));
+  const next = () => setIdx((p) => (p === posters.length - 1 ? 0 : p + 1));
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className="relative w-[225px] sm:w-[255px] aspect-[9/16] overflow-hidden rounded-2xl border border-[#263248] bg-[#0B0E14] shadow-2xl">
+        <Image
+          src={posters[idx]}
+          alt={`${title} feature showcase ${idx + 1}`}
+          fill
+          sizes="(max-width: 640px) 225px, 255px"
+          className="object-cover"
+        />
+
+        {posters.length > 1 && (
+          <div className="absolute inset-x-2 top-1/2 z-20 flex -translate-y-1/2 justify-between">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label={`Previous ${title} showcase`}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0B0E14]/80 text-white hover:bg-[#0A4BF1] transition-colors"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label={`Next ${title} showcase`}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0B0E14]/80 text-white hover:bg-[#0A4BF1] transition-colors"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {posters.length > 1 && (
+        <div className="mt-3 flex items-center gap-1.5">
+          {posters.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setIdx(i)}
+              aria-label={`View showcase ${i + 1} of ${title}`}
+              className={`h-1.5 rounded-full transition-all ${
+                i === idx ? 'w-5 bg-[#0A4BF1]' : 'w-1.5 bg-[#263248] hover:bg-[#7DA7FF]'
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CaseStudyVisual({ study }: { study: CaseStudy }) {
+  const hasPortrait = study.screenshots.length > 0;
+  const hasLandscape = (study.landscapeScreenshots?.length ?? 0) > 0;
+  const hasPosters = (study.showcasePosters?.length ?? 0) > 0;
+
+  const availableModes: { key: 'posters' | 'landscape' | 'portrait'; label: string }[] = [];
+  if (hasPosters && study.showcasePosters) {
+    availableModes.push({ key: 'posters', label: `Showcase (${study.showcasePosters.length})` });
+  }
+  if (hasLandscape && study.landscapeScreenshots) {
+    availableModes.push({ key: 'landscape', label: `Overview (${study.landscapeScreenshots.length})` });
+  }
+  if (hasPortrait) {
+    availableModes.push({ key: 'portrait', label: `App Screens (${study.screenshots.length})` });
+  }
+
+  const [mode, setMode] = useState<'posters' | 'landscape' | 'portrait'>(
+    availableModes[0]?.key ?? 'portrait'
+  );
+
+  if (availableModes.length > 1) {
+    return (
+      <div className="w-full space-y-4">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {availableModes.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setMode(tab.key)}
+              className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                mode === tab.key
+                  ? 'border-[#0A4BF1] bg-[#0A4BF1] text-[#F5F7FA]'
+                  : 'border-[#263248] bg-[#151B27] text-[#A4ADBD] hover:text-[#F5F7FA]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        {mode === 'posters' && study.showcasePosters && (
+          <PosterCarousel posters={study.showcasePosters} title={study.title} />
+        )}
+        {mode === 'landscape' && study.landscapeScreenshots && (
+          <LandscapeCarousel screenshots={study.landscapeScreenshots} title={study.title} />
+        )}
+        {mode === 'portrait' && (
+          <ScreenshotCarousel screenshots={study.screenshots} title={study.title} />
+        )}
+      </div>
+    );
+  }
+
+  if (hasPosters && study.showcasePosters) {
+    return <PosterCarousel posters={study.showcasePosters} title={study.title} />;
+  }
+
+  if (hasLandscape && study.landscapeScreenshots) {
+    return <LandscapeCarousel screenshots={study.landscapeScreenshots} title={study.title} />;
+  }
+
+  if (hasPortrait) {
+    return <ScreenshotCarousel screenshots={study.screenshots} title={study.title} />;
+  }
+
+  if (study.previewMockup) {
+    return <ArchitecturalPreview mockup={study.previewMockup} />;
+  }
+
+  return null;
+}
+
 function ArchitecturalPreview({
   mockup,
 }: {
@@ -124,8 +341,10 @@ export default function CaseStudies() {
   const additionalStudies = caseStudiesData.filter((c) => !c.flagship);
 
   const filteredAdditional = additionalStudies.filter((item) => {
-    if (filter === 'verified-screens') return item.screenshots.length > 0;
-    if (filter === 'platforms') return item.screenshots.length === 0;
+    const hasVisuals =
+      item.screenshots.length > 0 || (item.landscapeScreenshots?.length ?? 0) > 0;
+    if (filter === 'verified-screens') return hasVisuals;
+    if (filter === 'platforms') return !hasVisuals;
     return true;
   });
 
@@ -175,14 +394,7 @@ export default function CaseStudies() {
                     index % 2 === 1 ? 'lg:order-2' : ''
                   }`}
                 >
-                  {study.screenshots.length > 0 ? (
-                    <ScreenshotCarousel
-                      screenshots={study.screenshots}
-                      title={study.title}
-                    />
-                  ) : study.previewMockup ? (
-                    <ArchitecturalPreview mockup={study.previewMockup} />
-                  ) : null}
+                  <CaseStudyVisual study={study} />
                 </div>
 
                 {/* Editorial Details Column */}
@@ -198,6 +410,12 @@ export default function CaseStudies() {
                     <span className="rounded-full border border-[#263248] bg-[#0B0E14] px-2.5 py-0.5 font-mono text-[10px] text-[#A4ADBD]">
                       {study.engagementType}
                     </span>
+                    {study.ratingBadge && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-300">
+                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
+                        {study.ratingBadge}
+                      </span>
+                    )}
                   </div>
 
                   <div>
@@ -323,6 +541,16 @@ export default function CaseStudies() {
                         className="object-contain p-2"
                       />
                     </div>
+                  ) : (study.landscapeScreenshots?.length ?? 0) > 0 && study.landscapeScreenshots ? (
+                    <div className="relative mb-4 h-52 w-full overflow-hidden rounded-xl border border-[#263248] bg-[#0B0E14]">
+                      <Image
+                        src={study.landscapeScreenshots[0]}
+                        alt={`${study.title} web application preview`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
                   ) : study.previewMockup ? (
                     <div className="mb-4 rounded-xl border border-[#263248] bg-[#0B0E14] p-3.5">
                       <p className="font-mono text-[10px] uppercase tracking-wider text-[#7DA7FF]">
@@ -415,12 +643,11 @@ export default function CaseStudies() {
             </div>
 
             <div className="mt-6 space-y-6">
-              {selectedStudy.screenshots.length > 0 && (
+              {(selectedStudy.screenshots.length > 0 ||
+                (selectedStudy.landscapeScreenshots?.length ?? 0) > 0 ||
+                (selectedStudy.showcasePosters?.length ?? 0) > 0) && (
                 <div className="rounded-xl border border-[#263248] bg-[#0B0E14] p-5 flex justify-center">
-                  <ScreenshotCarousel
-                    screenshots={selectedStudy.screenshots}
-                    title={selectedStudy.title}
-                  />
+                  <CaseStudyVisual study={selectedStudy} />
                 </div>
               )}
 

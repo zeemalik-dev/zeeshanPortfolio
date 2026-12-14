@@ -15,6 +15,9 @@ export interface CaseStudy {
   importantFeatures: string[];
   integrations: string[];
   screenshots: string[];
+  landscapeScreenshots?: string[];
+  showcasePosters?: string[];
+  ratingBadge?: string;
   previewMockup?: {
     kind: 'mobile-saas' | 'dispatch-geo' | 'ai-workflow' | 'edtech' | 'fintech';
     caption: string;
@@ -28,7 +31,7 @@ export interface CaseStudy {
 export const caseStudiesData: CaseStudy[] = [
   {
     id: 'barberzhub-link',
-    title: 'BarberzHub & BarberzLink',
+    title: 'BarberzHub',
     subtitle: 'Global barber industry career, shop discovery & booth-rental ecosystem',
     industry: 'Barbershop & Beauty / Marketplace',
     industryId: 'barbershop-beauty',
@@ -46,13 +49,31 @@ export const caseStudiesData: CaseStudy[] = [
       'Multi-role API backend supporting separate shop-owner and barber workflows, unified entitlement syncing between mobile In-App Purchases and web billing, and location-indexed discovery.',
     techStack: ['Flutter', 'Dart', 'Next.js', 'REST APIs', 'Clean Architecture', 'Push Notifications'],
     importantFeatures: [
-      'Role-specific onboarding for barbers, shop owners, and schools',
-      'Job posting, booth/chair rental listings, and direct applicant management',
-      'Portfolio showcase feeds and location-based shop discovery',
-      'Tiered subscriptions and featured placement entitlements',
+      'BarberZ AI natural-language search across barbers, shops, jobs, schools, suppliers & events',
+      'Multi-language localization with full RTL support (English, Arabic, Urdu, Italian, French, Malay, Chinese, Thai)',
+      'Role-specific onboarding for barbers, students, shop owners, schools & equipment suppliers',
+      'Job matching, bookings, real-time inbox messages, and career insights dashboard',
     ],
-    integrations: ['Apple In-App Purchases', 'Google Play Billing', 'Google Maps / Location', 'Push Notifications'],
-    screenshots: [],
+    integrations: ['BarberZ AI Search', 'Multi-Language i18n / RTL', 'Apple In-App Purchases', 'Google Play Billing', 'Google Maps / Location'],
+    screenshots: [
+      '/assets/images/projects/barberzhub/barberzhub-app-1.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-app-2.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-app-3.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-app-4.jpg',
+    ],
+    landscapeScreenshots: [
+      '/assets/images/projects/barberzhub/barberzhub-showcase-1.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-showcase-2.jpg',
+    ],
+    showcasePosters: [
+      '/assets/images/projects/barberzhub/barberzhub-poster-7.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-poster-4.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-poster-1.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-poster-5.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-poster-3.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-poster-2.jpg',
+      '/assets/images/projects/barberzhub/barberzhub-poster-6.jpg',
+    ],
     previewMockup: {
       kind: 'mobile-saas',
       caption: 'Architectural preview — client screenshots available on live platform',
@@ -130,13 +151,16 @@ export const caseStudiesData: CaseStudy[] = [
       'Multi-app architecture connecting Customer iOS/Android clients, Driver dispatch app, and Operations backend with real-time GPS updates and digital ledger receipts.',
     techStack: ['Flutter', 'iOS & Android', 'Google Maps SDK', 'REST APIs', 'Push Notifications'],
     importantFeatures: [
-      'On-demand and scheduled fuel delivery ordering',
-      'Live GPS tanker tracking and ETA visibility',
-      'Virtual fuel tank / wallet tracking and digital receipts',
-      'Separate customer and driver operational workflows',
+      'On-demand fuel ordering (500 to 6,000 liters) with scheduled and instant delivery',
+      'Live GPS tanker tracking, distance & ETA readouts, and direct driver call/chat',
+      'Virtual Fuel Tank / wallet balance management with one-tap replenish & delivery',
+      'Digital delivery confirmation and separate customer & driver workflows',
     ],
     integrations: ['Google Maps SDK', 'Firebase Cloud Messaging', 'Payment & Wallet APIs'],
     screenshots: [],
+    landscapeScreenshots: [
+      '/assets/images/projects/petroqwiq/petroqwiq-hero.jpg',
+    ],
     previewMockup: {
       kind: 'dispatch-geo',
       caption: 'Architectural preview — live platform available at petroqwiq.com',

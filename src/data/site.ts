@@ -9,7 +9,7 @@ export const siteConfig = {
   email: 'zeemalik0110@gmail.com',
   phoneDisplay: '+92 309 732 5208',
   whatsappUrl: 'https://wa.me/923097325208?text=Hi%20Zeeshan%2C%20I%27d%20like%20to%20discuss%20building%20a%20digital%20product.',
-  linkedinUrl: 'https://www.linkedin.com/in/md-zeeshan-aslam-0749a7252/',
+  linkedinUrl: 'https://www.linkedin.com/in/zeeshan-malik-0749a7252/',
   githubUrl: 'https://github.com/zeemalik-dev',
   companyUrl: 'https://divineesoft.com',
   resumePath: '/assets/resume_muhammad_zeeshan_aslam.pdf',
@@ -36,7 +36,7 @@ export const trustCredentials = [
   },
   {
     label: 'Flagship Ecosystem',
-    value: 'BarberzHub & BarberzLink',
+    value: 'BarberzHub Platform',
     detail: 'Multi-platform industry network & SaaS architecture',
   },
   {

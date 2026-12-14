@@ -191,7 +191,7 @@ export const industriesData: IndustryScenario[] = [
     isIllustrativeConcept: false,
     relatedCaseStudyIds: ['barberzhub-link', 'cosmolink'],
     mobileSurface: {
-      appName: 'BarberzLink / Pro Mobile',
+      appName: 'BarberzHub Pro Mobile',
       primaryUser: 'Barbers, Stylists & Clients',
       screens: ['Pro Portfolio & Feed', 'Shop & Booth Discovery', 'Booking & Job Applications'],
       keyMetricLabel: 'Multi-Role Marketplace',

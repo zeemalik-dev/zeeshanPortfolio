@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'Space Mono', monospace;
+  --color-paper: #f7f6f2;
+  --color-ink: #101114;
+  --color-copy: #51534f;
+  --color-rule: #d8d8d0;
+  --color-cobalt: #254bcd;
+  --color-lime: #d9f894;
+  --animate-arrive: arrive 750ms both;
+  --animate-project-enter: project-enter 780ms cubic-bezier(.22,1,.36,1) both;
+  --animate-study-enter: study-enter 300ms cubic-bezier(.22,1,.36,1) both;
+  @keyframes arrive {
+    from { transform: translateY(10px); }
+    to { transform: translateY(0); }
+  }
+  @keyframes project-enter {
+    from { transform: translateY(18px) scale(.985); }
+    to { transform: translateY(0) scale(1); }
+  }
+  @keyframes study-enter {
+    from { opacity: .65; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body { background: var(--color-paper); color: var(--color-ink); }
+  ::selection { background: var(--color-cobalt); color: white; }
+  section[id] { scroll-margin-top: 84px; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

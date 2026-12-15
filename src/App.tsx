@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { capabilityGroups } from './capabilities'
 import { projects, type MobileShot, type Project, type Shot } from './projects'
 
+
 const email = 'zeemalik0110@gmail.com'
 const whatsapp = 'https://wa.me/923097325208?text=Hi%20Zeeshan%2C%20I%27d%20like%20to%20discuss%20building%20a%20digital%20product.'
 const consultation = 'https://wa.me/923097325208?text=Hi%20Zeeshan%2C%20could%20we%20find%20a%20time%20for%20a%20consultation%3F'
@@ -25,7 +26,7 @@ function Icon({ kind = 'up', className = 'size-4' }: { kind?: 'up' | 'down' | 'r
 }
 
 function Mark({ className = 'size-8' }: { className?: string }) {
-  return <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" className={className}><path d="M24 2v44M2 24h44M8.4 8.4l31.2 31.2m0-31.2L8.4 39.6"/><circle cx="24" cy="24" r="11"/></svg>
+  return <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" className={className}><path d="M24 2v44M2 24h44M8.4 8.4l31.2 31.2m0-31.2L8.4 39.6" /><circle cx="24" cy="24" r="11" /></svg>
 }
 
 function Label({ children, className = '' }: { children: ReactNode; className?: string }) {
